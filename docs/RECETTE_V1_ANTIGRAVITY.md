@@ -2,7 +2,10 @@
 
 Date : 2026-12-30 · Branche : `antigravity` · Référence : [PRD.md](./PRD.md) (§8) & [PLAN_IMPLEMENTATION_XRDM.md](./PLAN_IMPLEMENTATION_XRDM.md) (§9).
 
-> **Aperçu local** : `http://127.0.0.1:4321/` (FR) et `http://127.0.0.1:4321/en/` (EN) via `pnpm preview`. **Rien n'est déployé en production** sans le `GO` explicite d'Amadou (Phase 6 `E3`).
+> **Site en ligne (Cloudflare Pages — Phase 6 déployée sur `GO` d'Amadou)** :
+> - FR : `https://alina-faye-gps-china.pages.dev/`
+> - EN : `https://alina-faye-gps-china.pages.dev/en/`
+> - Déploiement immuable : `https://46b5a7be.alina-faye-gps-china.pages.dev/` (commit `b73e1fd`)
 
 ---
 
@@ -43,7 +46,7 @@ Source conservée **hors Git** : `c:\Users\PC\Documents\ALINA GPS\guangzhou-sour
 ### 2.2 Liquid Glass, mode clair/sombre & bilingue FR/EN
 
 - **Liquid Glass calibré WCAG AA** (`src/assets/styles/global.css`) : plein `backdrop-filter: blur(20px) saturate(180%)` par panneau sur desktop (`>= 768px`) ; sur mobile (`< 768px`), flou mutualisé sur la couche de fond unique (`.gps-bg-media`) pour éviter les flous multiples coûteux sur CPU mobile tout en gardant un rendu verre dépoli identique.
-- **Mode clair / sombre** (`ThemeToggle.astro`) : bascule `#theme-toggle` `44×44 px`, persistance `localStorage.gps_theme`, script anti-flash synchrone dans `<head>`, pastille blanche sous le logo sombre en mode sombre (`BrandLogo.astro`).
+- **Mode clair / sombre** (`ThemeToggle.astro`) : bascule `[data-theme-toggle]` `44×44 px` (mobile + ordinateur corrigé en `0413634`), persistance `localStorage.gps_theme`, script anti-flash synchrone dans `<head>`, pastille blanche sous le logo sombre en mode sombre (`BrandLogo.astro`).
 - **Bilingue FR / EN** (`astro.config.mjs` + `src/config/gps.ts` + `LanguageSwitch.astro` + `src/components/views/*View.astro`) :
   - `7` pages FR (`/`, `/services`, `/produits`, `/tiktok`, `/a-propos`, `/contact`, `/mentions-legales`) + `7` pages EN (`/en/`, `/en/services`, `/en/products`, `/en/tiktok`, `/en/about`, `/en/contact`, `/en/legal`) + `404`.
   - `ROUTE_PAIRS` bidirectionnel vérifié : `/produits` ↔ `/en/products`, `hreflang="fr"`, `hreflang="en"`, `hreflang="x-default"` (`HREFLANG_MISSING=0`), sitemap `i18n` (`fr-FR`, `en-US`).
@@ -67,7 +70,28 @@ Source conservée **hors Git** : `c:\Users\PC\Documents\ALINA GPS\guangzhou-sour
 
 ---
 
-## 4. Points restant à valider humainement avant mise en ligne (Alina / Amadou)
+## 4. Déploiement Cloudflare Pages en ligne (Phase 6 — `GO` explicite)
+
+- **Projet** : `alina-faye-gps-china` (`b7c54f10-04fd-41bf-895b-5b627874f15c`, compte `fa17ed7566b8640e6079f9348d7ff77f`, branche prod `antigravity`).
+- **Déploiement** : `46b5a7be` (`221` fichiers téléversés + `_headers`, depuis commit `b73e1fd`).
+- **Vérifications HTTP & sécurité en direct** :
+  - **`21/21`** URLs en **HTTP `200`** (`14` pages FR/EN + `robots.txt` + `sitemap-index.xml` + `sitemap-0.xml` + `manifest.json` + poster/MP4/WebM) avec `Content-Security-Policy` (domaines TikTok), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `HSTS`.
+  - Page inexistante → **HTTP `404`** avec CSP ; `/services` → **HTTP `308`** vers `/services/`.
+  - `og:image` live (`https://alina-faye-gps-china.pages.dev/_astro/social.BfbXTDNu_1UY6pz.png`) → **HTTP `200`** (`image/png`).
+  - URL de prévisualisation `https://46b5a7be.alina-faye-gps-china.pages.dev/` → **HTTP `200`** (après propagation SSL).
+- **Scores Google Lighthouse Mobile en direct (`pages.dev`)** :
+
+| URL publique | **Perf** | **A11y** | **BP** | **SEO** | **LCP** | **CLS** | **Contrast** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `/` (FR) | **99** | **100** | **100** | **100** | `1.4 s` | `0.023` | `1` |
+| `/en/` (EN) | **100** | **100** | **100** | **100** | `1.4 s` | `0` | `1` |
+| `/contact/` (FR) | **100** | **100** | **100** | **100** | `0.9 s` | `0.029` | `1` |
+
+- **Limite de test automatisé** : le sous-agent navigateur a retourné `429 RESOURCE_EXHAUSTED` lors de la vérification interactive sur l'URL publique (aucun changement de modèle effectué sans accord).
+
+---
+
+## 5. Points restant à valider humainement (Alina / Amadou)
 
 - [ ] **Remplacer la vidéo d'aperçu filigranée (`iStock / Getty Images`)** par une vidéo libre de droits ou filmée sur place à Guangzhou (`BACKGROUND_MEDIA` dans `src/config/gps.ts` + `scripts/process-bg-video.mjs`).
 - [ ] Envoyer un message test réel au `+221 77 746 40 84` sur WhatsApp (FR et EN).
