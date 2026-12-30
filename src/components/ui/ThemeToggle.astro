@@ -11,8 +11,8 @@ const {
 ---
 
 <button
-  id="theme-toggle"
   type="button"
+  data-theme-toggle
   aria-label={labelToDark}
   aria-pressed="false"
   data-label-dark={labelToDark}
@@ -21,7 +21,6 @@ const {
 >
   <!-- Moon icon (shown in light mode) -->
   <svg
-    id="theme-icon-moon"
     class="h-5 w-5 shrink-0 dark:hidden"
     viewBox="0 0 24 24"
     fill="none"
@@ -35,7 +34,6 @@ const {
   </svg>
   <!-- Sun icon (shown in dark mode) -->
   <svg
-    id="theme-icon-sun"
     class="hidden h-5 w-5 shrink-0 dark:block"
     viewBox="0 0 24 24"
     fill="none"
@@ -58,25 +56,31 @@ const {
 </button>
 
 <script>
+  // Le bouton est rendu plusieurs fois (barre mobile + barre ordinateur) :
+  // on branche TOUS les boutons via l'attribut data-theme-toggle (jamais par id unique).
   const STORAGE_KEY = "gps_theme";
-  const toggleBtn = document.getElementById("theme-toggle");
+
+  function getToggles(): HTMLButtonElement[] {
+    return Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]"),
+    );
+  }
 
   function syncThemeUI() {
-    if (!toggleBtn) return;
     const isDark = document.documentElement.classList.contains("dark");
-    const labelDark = toggleBtn.dataset.labelDark || "Activer le mode sombre";
-    const labelLight = toggleBtn.dataset.labelLight || "Activer le mode clair";
-    toggleBtn.setAttribute("aria-pressed", String(isDark));
-    toggleBtn.setAttribute("aria-label", isDark ? labelLight : labelDark);
+    for (const btn of getToggles()) {
+      const labelDark = btn.dataset.labelDark || "Activer le mode sombre";
+      const labelLight = btn.dataset.labelLight || "Activer le mode clair";
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("aria-label", isDark ? labelLight : labelDark);
+    }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute("content", isDark ? "#0e1a12" : "#1D3D25");
     }
   }
 
-  syncThemeUI();
-
-  toggleBtn?.addEventListener("click", () => {
+  function toggleTheme() {
     const isDark = document.documentElement.classList.toggle("dark");
     try {
       localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
@@ -84,5 +88,10 @@ const {
       // Ignore storage errors (private browsing)
     }
     syncThemeUI();
-  });
+  }
+
+  for (const btn of getToggles()) {
+    btn.addEventListener("click", toggleTheme);
+  }
+  syncThemeUI();
 </script>
