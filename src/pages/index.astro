@@ -1,23 +1,457 @@
 ---
+import { Image } from "astro:assets";
 import MainLayout from "@/layouts/MainLayout.astro";
 import HeroSection from "@components/sections/landing/HeroSection.astro";
+import FeaturesGeneral from "@components/sections/features/FeaturesGeneral.astro";
+import CEOSection from "@components/sections/landing/CEOSection.astro";
+import FAQ from "@components/sections/misc/FAQ.astro";
 import HeroSectionAlt from "@components/sections/landing/HeroSectionAlt.astro";
-import { SITE } from "@data/constants";
+import {
+  ABOUT_CONTENT,
+  BRAND,
+  FAQ_ITEMS,
+  HOME_CONTENT,
+  PAGES_META,
+  PRODUCT_CATEGORIES,
+  SERVICE_FAMILIES,
+  TIKTOK_CONFIG,
+  buildInquiryMessage,
+  buildWhatsAppUrl,
+} from "@/config/gps";
+
+const heroWhatsappUrl = buildWhatsAppUrl(
+  "Bonjour GPS, je vous contacte depuis la page Accueil. Mon pays : … Mon projet : …",
+);
+
+const productPreviewCategories = PRODUCT_CATEGORIES.map((category) => ({
+  ...category,
+  previewPhotos: category.photos.slice(0, 3),
+}));
+const photoCategories = productPreviewCategories.filter(
+  (c) => c.previewPhotos.length > 0,
+);
+const iconOnlyCategories = productPreviewCategories.filter(
+  (c) => c.previewPhotos.length === 0,
+);
 ---
 
-<MainLayout title={`${SITE.title} — ${SITE.tagline}`} lang="fr">
+<MainLayout
+  title={PAGES_META.home.title}
+  customDescription={PAGES_META.home.description}
+  customOgTitle={PAGES_META.home.title}
+  originPage="Accueil"
+  lang="fr"
+>
+  <!-- 1. Bandeau principal -->
   <HeroSection
-    title="Achetez en Chine sans risquer votre argent."
-    subTitle="Basés à Guangzhou, nous vérifions vos fournisseurs, sécurisons vos paiements et expédions vos marchandises."
-    primaryBtn="Parler à GPS sur WhatsApp"
-    primaryBtnURL={SITE.whatsappUrl}
-    secondaryBtn="Nous contacter"
-    secondaryBtnURL="/contact"
+    title={HOME_CONTENT.hero.title}
+    subTitle={HOME_CONTENT.hero.subTitle}
+    primaryBtn={HOME_CONTENT.hero.primaryBtn}
+    primaryBtnURL={heroWhatsappUrl}
+    secondaryBtn={HOME_CONTENT.hero.secondaryBtn}
+    secondaryBtnURL="/services"
+    src={HOME_CONTENT.hero.image}
+    alt={HOME_CONTENT.hero.imageAlt}
   />
 
+  <!-- 2. Trois questions -->
+  <section class="py-10 lg:py-14" aria-labelledby="trois-questions-titre">
+    <h2 id="trois-questions-titre" class="sr-only">
+      Vos questions avant d'acheter en Chine
+    </h2>
+    <div
+      class="grid divide-y divide-neutral-200 rounded-3xl border border-neutral-200 bg-white md:grid-cols-3 md:divide-x md:divide-y-0"
+    >
+      {
+        HOME_CONTENT.fears.map((fear) => (
+          <div class="flex flex-col justify-between p-6 sm:p-8">
+            <div>
+              <h3 class="font-heading text-lg font-bold leading-snug text-gps-ink sm:text-xl">
+                {fear.question}
+              </h3>
+              <p class="mt-3 text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+                {fear.answer}
+              </p>
+            </div>
+            <a
+              href={fear.linkUrl}
+              class="mt-5 inline-flex min-h-[44px] w-fit items-center text-sm font-semibold text-gps-green underline decoration-gps-gold decoration-2 underline-offset-4 outline-hidden transition hover:text-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-green/40"
+            >
+              {fear.linkLabel}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 3. Le slogan en trois étapes -->
+  <section class="py-10 lg:py-14" aria-labelledby="trois-etapes-titre">
+    <div class="rounded-3xl bg-gps-green-soft px-6 py-10 sm:px-10 sm:py-12">
+      <div class="max-w-2xl">
+        <h2
+          id="trois-etapes-titre"
+          class="font-heading text-2xl font-bold leading-tight text-gps-ink sm:text-3xl"
+        >
+          {BRAND.slogan}
+        </h2>
+        <p class="mt-2 text-sm text-neutral-700 sm:text-base">
+          Un parcours simple en trois temps, suivi depuis Guangzhou jusqu'à Dakar.
+        </p>
+      </div>
+
+      <ol class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
+        {
+          HOME_CONTENT.steps.map((step, index) => (
+            <li class="relative flex flex-col">
+              <div class="mb-4 flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gps-green font-heading text-sm font-bold text-white">
+                  {step.number}
+                </span>
+                {index < HOME_CONTENT.steps.length - 1 && (
+                  <span
+                    class="hidden h-px flex-1 border-t-2 border-dashed border-gps-gold md:block"
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+              <h3 class="font-heading text-lg font-bold text-gps-ink">
+                {step.title}
+              </h3>
+              <p class="mt-2 max-w-[36ch] text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+                {step.description}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Services — 4 familles -->
+  <section class="py-12 lg:py-16" aria-labelledby="services-accueil-titre">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <h2
+          id="services-accueil-titre"
+          class="font-heading text-2xl font-bold leading-tight text-gps-ink sm:text-3xl"
+        >
+          Nos quatre familles de services
+        </h2>
+        <p class="mt-2 text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+          Du premier conseil avant commande jusqu'au retrait à Dakar, nous couvrons chaque étape.
+        </p>
+      </div>
+      <a
+        href="/services"
+        class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border border-gps-green px-5 py-2.5 text-sm font-semibold text-gps-green outline-hidden transition hover:bg-gps-green hover:text-white focus-visible:ring-3 focus-visible:ring-gps-green/40"
+      >
+        Voir les 12 services
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      {
+        SERVICE_FAMILIES.map((family) => (
+          <div class="flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-6">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gps-green text-gps-gold">
+                  {family.icon === "compass" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                    </svg>
+                  )}
+                  {family.icon === "briefcase" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                  )}
+                  {family.icon === "shield" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  )}
+                  {family.icon === "ship" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+                      <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76" />
+                      <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+                    </svg>
+                  )}
+                </span>
+                <h3 class="font-heading text-xl font-bold text-gps-ink">
+                  {family.title}
+                </h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-neutral-700">
+                {family.summary}
+              </p>
+              <ul class="mt-4 space-y-1.5 text-sm text-neutral-700">
+                {family.services.map((service) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gps-green" aria-hidden="true" />
+                    <span>{service.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="mt-5 border-t border-neutral-100 pt-4">
+              <a
+                href={`/services#${family.id}`}
+                class="inline-flex min-h-[44px] items-center text-sm font-semibold text-gps-green underline decoration-gps-gold decoration-2 underline-offset-4 outline-hidden transition hover:text-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-green/40"
+              >
+                Détails de {family.title.toLowerCase()}
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 5. Produits — Exemples de produits (carrousel léger par catégorie) -->
+  <section class="py-12 lg:py-16" aria-labelledby="produits-accueil-titre">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <h2
+          id="produits-accueil-titre"
+          class="font-heading text-2xl font-bold leading-tight text-gps-ink sm:text-3xl"
+        >
+          Exemples de produits
+        </h2>
+        <p class="mt-2 text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+          Quelques catégories que Global Partner Services peut sourcer pour vous sur demande.
+        </p>
+      </div>
+      <a
+        href="/produits"
+        class="inline-flex min-h-[44px] w-fit items-center justify-center rounded-xl border border-gps-green px-5 py-2.5 text-sm font-semibold text-gps-green outline-hidden transition hover:bg-gps-green hover:text-white focus-visible:ring-3 focus-visible:ring-gps-green/40"
+      >
+        Voir toutes les catégories
+      </a>
+    </div>
+
+    <!-- Sélecteur de catégories -->
+    <div
+      class="mt-6 flex gap-2 overflow-x-auto pb-2"
+      role="tablist"
+      aria-label="Catégories d'exemples de produits"
+    >
+      {
+        photoCategories.map((cat, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${cat.id}`}
+            aria-controls={`panel-${cat.id}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            data-product-tab={cat.id}
+            class={`shrink-0 inline-flex min-h-[44px] items-center rounded-xl px-4 py-2 text-sm font-semibold outline-hidden transition focus-visible:ring-3 focus-visible:ring-gps-green/40 ${
+              index === 0
+                ? "bg-gps-green text-white"
+                : "border border-neutral-300 bg-white text-gps-ink hover:border-gps-green hover:text-gps-green"
+            }`}
+          >
+            {cat.title}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Panneaux carrousels -->
+    <div class="mt-4">
+      {
+        photoCategories.map((cat, index) => (
+          <div
+            role="tabpanel"
+            id={`panel-${cat.id}`}
+            aria-labelledby={`tab-${cat.id}`}
+            data-product-panel={cat.id}
+            class={index === 0 ? "block" : "hidden"}
+          >
+            <div class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
+              {cat.previewPhotos.map((photo) => (
+                <figure class="w-[82vw] max-w-sm shrink-0 snap-start overflow-hidden rounded-2xl border border-neutral-200 bg-white sm:w-80">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    class="aspect-[4/3] w-full object-cover"
+                    loading="lazy"
+                    format="webp"
+                    widths={[400, 640]}
+                    sizes="(max-width: 639px) 82vw, 320px"
+                  />
+                  {photo.label && (
+                    <figcaption class="px-4 py-3 text-sm font-semibold text-gps-ink">
+                      {photo.label}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <p class="max-w-[58ch] text-sm text-neutral-700">
+                {cat.description}
+              </p>
+              <a
+                href={buildWhatsAppUrl(
+                  buildInquiryMessage(`${cat.whatsappSubject} (page Accueil)`),
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gps-green px-5 py-2.5 text-sm font-semibold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold"
+              >
+                Demander un devis
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Catégories présentées avec icônes -->
+    {
+      iconOnlyCategories.length > 0 && (
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          {iconOnlyCategories.map((cat) => (
+            <div class="flex items-start justify-between gap-4 rounded-2xl border border-dashed border-neutral-300 bg-white p-5">
+              <div class="flex items-start gap-3">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gps-green-soft text-gps-green">
+                  {cat.iconName === "building" ? (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+                      <path d="M9 22v-4h6v4" />
+                      <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" />
+                    </svg>
+                  ) : (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+                    </svg>
+                  )}
+                </span>
+                <div>
+                  <h3 class="font-heading text-base font-bold text-gps-ink">
+                    {cat.title}
+                  </h3>
+                  <p class="mt-1 text-sm text-neutral-600">{cat.description}</p>
+                </div>
+              </div>
+              <a
+                href={buildWhatsAppUrl(
+                  buildInquiryMessage(`${cat.whatsappSubject} (page Accueil)`),
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] shrink-0 items-center text-sm font-semibold text-gps-green underline decoration-gps-gold decoration-2 underline-offset-4"
+              >
+                Devis
+              </a>
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  <!-- 6. Pourquoi GPS -->
+  <FeaturesGeneral
+    title="Pourquoi GPS"
+    subTitle="Une méthode claire et une présence directe entre la Chine et le Sénégal."
+    features={HOME_CONTENT.whyGps}
+  />
+
+  <!-- 7. Aperçu TikTok (sans charger le script tiers sur l'Accueil) -->
+  <section class="py-10 lg:py-14" aria-labelledby="tiktok-apercu-titre">
+    <div
+      class="flex flex-col gap-6 rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10 md:flex-row md:items-center md:justify-between"
+    >
+      <div class="max-w-xl">
+        <p class="text-sm font-semibold text-gps-green">
+          {TIKTOK_CONFIG.handle}
+        </p>
+        <h2
+          id="tiktok-apercu-titre"
+          class="mt-1 font-heading text-2xl font-bold leading-tight text-gps-ink sm:text-3xl"
+        >
+          Suivez nos visites et expéditions en vidéo
+        </h2>
+        <p class="mt-3 text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+          {TIKTOK_CONFIG.subTitle}
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row sm:shrink-0">
+        <a
+          href="/tiktok"
+          class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-gps-green px-6 py-3 text-sm font-semibold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold sm:text-base"
+        >
+          Voir la galerie TikTok
+        </a>
+        <a
+          href={TIKTOK_CONFIG.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-gps-ink outline-hidden transition hover:border-gps-green hover:text-gps-green focus-visible:ring-3 focus-visible:ring-gps-green/40 sm:text-base"
+        >
+          Ouvrir TikTok
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Alina Faye -->
+  <CEOSection
+    title={ABOUT_CONTENT.name}
+    name={ABOUT_CONTENT.name}
+    role={ABOUT_CONTENT.role}
+    paragraphs={[ABOUT_CONTENT.missionText]}
+    linkLabel="En savoir plus dans À propos"
+    linkUrl="/a-propos"
+    src={ABOUT_CONTENT.portraitMain}
+    alt={ABOUT_CONTENT.portraitMainAlt}
+  />
+
+  <!-- 9. FAQ + Appel final -->
+  <FAQ title="Questions<br />fréquentes" faqs={FAQ_ITEMS} />
+
   <HeroSectionAlt
-    title="La bonne direction pour vos projets."
-    subTitle={SITE.tagline}
-    whatsappUrl={SITE.whatsappUrl}
+    title={BRAND.finalTagline}
+    subTitle={BRAND.slogan}
+    originPage="Accueil"
+    secondaryLabel="Formulaire de contact"
+    secondaryUrl="/contact"
   />
 </MainLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-product-tab]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-product-panel]");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const targetId = tab.dataset.productTab;
+      if (!targetId) return;
+
+      tabs.forEach((t) => {
+        const isActive = t.dataset.productTab === targetId;
+        t.setAttribute("aria-selected", String(isActive));
+        t.classList.toggle("bg-gps-green", isActive);
+        t.classList.toggle("text-white", isActive);
+        t.classList.toggle("border", !isActive);
+        t.classList.toggle("border-neutral-300", !isActive);
+        t.classList.toggle("bg-white", !isActive);
+        t.classList.toggle("text-gps-ink", !isActive);
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle(
+          "hidden",
+          panel.dataset.productPanel !== targetId,
+        );
+      });
+    });
+  });
+</script>

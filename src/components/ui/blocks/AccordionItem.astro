@@ -1,49 +1,37 @@
 ---
-import Icon from "@components/ui/icons/Icon.astro";
-// Define props from Astro
-const { id, collapseId, question, answer, first } = Astro.props;
-// Define TypeScript interface for props
 interface Props {
-  id: string;
-  collapseId: string;
   question: string;
   answer: string;
   first?: boolean;
 }
-// Define class names for the accordion and its content
-const ACCORDION_CLASS_DEFAULT = "hs-accordion pb-3 active";
-const ACCORDION_CLASS_COLLAPSED = "hs-accordion pt-6 pb-3";
-const ACCORDION_CONTENT_CLASS =
-  "hs-accordion-content w-full overflow-hidden transition-[height] duration-300";
-// Helper function to return the correct class for the accordion
-function getAccordionClass(first: boolean = false) {
-  return first ? ACCORDION_CLASS_DEFAULT : ACCORDION_CLASS_COLLAPSED;
-}
+
+const { question, answer, first = false } = Astro.props;
 ---
 
-<!-- The main container for the accordion item -->
-<div class={getAccordionClass(first)} id={id}>
-  <!-- The accordion button, which toggles the expanded/collapsed state -->
-  <button
-    class="hs-accordion-toggle group inline-flex w-full items-center justify-between gap-x-3 text-balance rounded-lg pb-3 text-start font-bold text-neutral-800 outline-hidden ring-zinc-500 transition hover:text-neutral-500 focus-visible:ring-3 dark:text-neutral-200 dark:ring-zinc-200 dark:hover:text-neutral-400 dark:focus:outline-hidden md:text-lg"
-    aria-controls={collapseId}
+<details class="group py-2" open={first}>
+  <summary
+    class="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-2 text-start font-heading text-base font-bold text-gps-ink outline-hidden ring-gps-green/40 transition hover:text-gps-green focus-visible:ring-3 md:text-lg [&::-webkit-details-marker]:hidden"
   >
-    {question}
-    <!-- SVG Icon that is shown when the accordion is NOT active -->
-    <Icon name="accordionNotActive" />
-
-    <!-- SVG Icon that is shown when the accordion is active -->
-    <Icon name="accordionActive" />
-  </button>
-  <!-- The collapsible content of the accordion -->
-  <div
-    aria-labelledby={id}
-    class={`${first ? ACCORDION_CONTENT_CLASS : "hidden " + ACCORDION_CONTENT_CLASS}`}
-    id={collapseId}
-  >
-    <!-- The content paragraph -->
-    <p class="text-pretty text-neutral-600 dark:text-neutral-400">
-      {answer}
-    </p>
-  </div>
-</div>
+    <span>{question}</span>
+    <span
+      class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-gps-green transition group-open:rotate-45 group-open:border-gps-green"
+      aria-hidden="true"
+    >
+      <svg
+        class="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 5v14"></path>
+        <path d="M5 12h14"></path>
+      </svg>
+    </span>
+  </summary>
+  <p class="pt-1 pb-4 pr-10 text-pretty text-sm leading-relaxed text-neutral-700 md:text-base">
+    {answer}
+  </p>
+</details>

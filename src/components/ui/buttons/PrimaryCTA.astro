@@ -1,31 +1,19 @@
 ---
-import Icon from "@components/ui/icons/Icon.astro";
-// Destructure the properties from Astro.props
-const { title, url, noArrow } = Astro.props;
-// Define TypeScript interface for the properties
 interface Props {
   title?: string;
   url?: string;
-  noArrow?: boolean;
+  class?: string;
 }
-// Define CSS classes for styling the button
-const baseClasses =
-  "group inline-flex items-center justify-center gap-x-2 rounded-lg px-4 py-3 text-sm font-bold text-neutral-50 ring-zinc-500 transition duration-300 focus-visible:ring-3 outline-hidden";
-const borderClasses = "border border-transparent";
-const bgColorClasses =
-  "bg-orange-400 hover:bg-orange-500 active:bg-orange-500 dark:focus:outline-hidden";
-const disableClasses = "disabled:pointer-events-none disabled:opacity-50";
-const fontSizeClasses = "2xl:text-base";
-const ringClasses = "dark:ring-zinc-200";
+
+const { title, url = "#", class: extraClass = "" } = Astro.props;
+const isExternal = url.startsWith("http");
 ---
 
-<!-- Link styled as a button, with dynamic title, URL, and optional arrow -->
 <a
-  class={`${baseClasses} ${borderClasses} ${bgColorClasses} ${disableClasses} ${fontSizeClasses} ${ringClasses}`}
   href={url}
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+  class={`inline-flex min-h-[48px] items-center justify-center gap-x-2 rounded-xl bg-gps-green px-6 py-3 text-center text-sm font-semibold text-white outline-hidden ring-gps-gold transition hover:bg-gps-green-dark focus-visible:ring-3 sm:text-base ${extraClass}`}
 >
   {title}
-  <!-- Display the arrow based on the 'noArrow' property -->
-
-  {noArrow ? null : <Icon name="arrowRight" />}
 </a>

@@ -2,7 +2,8 @@
 import Meta from "@components/Meta.astro";
 import Navbar from "@components/sections/navbar&footer/Navbar.astro";
 import FooterSection from "@components/sections/navbar&footer/FooterSection.astro";
-import { SITE } from "@data/constants";
+import FloatingWhatsApp from "@components/ui/buttons/FloatingWhatsApp.astro";
+import { BRAND } from "@/config/gps";
 import "@styles/global.css";
 
 interface Props {
@@ -12,19 +13,21 @@ interface Props {
   lang?: string;
   customDescription?: string | null;
   customOgTitle?: string | null;
+  originPage?: string;
 }
 
 const {
-  title = SITE.title,
+  title = BRAND.name,
   meta,
   structuredData,
   lang = "fr",
   customDescription = null,
   customOgTitle = null,
+  originPage = "Accueil",
 } = Astro.props;
 ---
 
-<html lang={lang} class="scrollbar-hide scroll-pt-16">
+<html lang={lang} class="scrollbar-hide scroll-pt-24">
   <head>
     <Meta
       meta={meta}
@@ -40,16 +43,14 @@ const {
   <body
     class="flex min-h-screen flex-col bg-gps-bg text-neutral-800 selection:bg-gps-gold/30 selection:text-gps-green"
   >
-    <div class="mx-auto w-full max-w-(--breakpoint-2xl) flex-grow px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto w-full max-w-[85rem] flex-grow px-4 sm:px-6 lg:px-8">
       <Navbar />
       <main>
         <slot />
       </main>
     </div>
     <FooterSection />
-    <script>
-      import "preline/preline.js";
-    </script>
+    <FloatingWhatsApp originPage={originPage} />
     <style>
       .scrollbar-hide::-webkit-scrollbar {
         display: none;

@@ -1,6 +1,5 @@
 @import "@fontsource-variable/montserrat";
 @import "tailwindcss";
-@import "preline/variants.css";
 @plugin "@tailwindcss/forms";
 
 @custom-variant dark (&:is(.dark *));

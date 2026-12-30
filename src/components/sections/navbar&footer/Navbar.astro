@@ -1,77 +1,127 @@
 ---
 import NavLink from "@components/ui/links/NavLink.astro";
 import BrandLogo from "@components/BrandLogo.astro";
-import frStrings from "@utils/navigation.ts";
+import { BRAND, NAVIGATION, buildWhatsAppUrl } from "@/config/gps";
+
+const headerWhatsappUrl = buildWhatsAppUrl(
+  "Bonjour GPS, je souhaite échanger sur un projet d'achat en Chine.",
+);
 ---
 
 <header
-  class="sticky inset-x-0 top-4 z-50 flex w-full flex-wrap text-sm md:flex-nowrap md:justify-start"
+  class="sticky inset-x-0 top-3 z-50 flex w-full flex-wrap text-sm md:flex-nowrap md:justify-start"
 >
   <nav
-    class="relative mx-2 w-full rounded-[28px] border border-neutral-200/80 bg-white/90 px-4 py-2 shadow-xs backdrop-blur-md md:flex md:items-center md:justify-between md:px-6 md:py-1 lg:px-8 xl:mx-auto"
+    class="relative w-full rounded-2xl border border-neutral-200/90 bg-white/95 px-4 py-2 shadow-xs backdrop-blur-md md:flex md:items-center md:justify-between md:px-6 md:py-1.5 lg:px-8"
     aria-label="Navigation principale"
   >
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between gap-3">
       <a
         class="flex-none rounded-lg outline-hidden ring-gps-green/40 focus-visible:ring-3"
         href="/"
-        aria-label="Global Partner Services — Accueil"
+        aria-label={`${BRAND.name} — Accueil`}
       >
-        <BrandLogo class="py-1" />
+        <BrandLogo class="py-0.5" />
       </a>
-      <div class="ml-auto md:hidden">
-        <button
-          type="button"
-          class="hs-collapse-toggle flex h-11 w-11 items-center justify-center rounded-full text-neutral-700 transition hover:bg-neutral-100 focus-visible:ring-3 focus-visible:ring-gps-green/40"
-          data-hs-collapse="#navbar-collapse-with-animation"
-          aria-controls="navbar-collapse-with-animation"
-          aria-label="Ouvrir le menu"
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-neutral-200 text-gps-ink outline-hidden transition hover:bg-neutral-100 focus-visible:ring-3 focus-visible:ring-gps-green/40 md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label="Ouvrir le menu de navigation"
+      >
+        <svg
+          id="menu-icon-open"
+          class="h-5 w-5 shrink-0"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <svg
-            class="h-5 w-5 shrink-0 hs-collapse-open:hidden"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="3" x2="21" y1="6" y2="6"></line>
-            <line x1="3" x2="21" y1="12" y2="12"></line>
-            <line x1="3" x2="21" y1="18" y2="18"></line>
-          </svg>
-          <svg
-            class="hidden h-5 w-5 shrink-0 hs-collapse-open:block"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-      </div>
+          <line x1="3" x2="21" y1="6" y2="6"></line>
+          <line x1="3" x2="21" y1="12" y2="12"></line>
+          <line x1="3" x2="21" y1="18" y2="18"></line>
+        </svg>
+        <svg
+          id="menu-icon-close"
+          class="hidden h-5 w-5 shrink-0"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
     </div>
+
     <div
-      id="navbar-collapse-with-animation"
-      class="hs-collapse hidden grow basis-full overflow-hidden transition-all duration-300 md:block"
+      id="mobile-nav-panel"
+      class="hidden grow basis-full md:block"
     >
       <div
-        class="mt-4 flex flex-col gap-y-2 pb-2 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-5 md:gap-y-0 md:pb-0 md:ps-7 lg:gap-x-7"
+        class="mt-3 flex flex-col gap-y-1 border-t border-neutral-200 pt-3 pb-2 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-5 md:gap-y-0 md:border-t-0 md:pt-0 md:pb-0 md:ps-6 lg:gap-x-6"
       >
         {
-          frStrings.navBarLinks.map((link) => (
+          NAVIGATION.navBarLinks.map((link) => (
             <NavLink url={link.url} name={link.name} />
           ))
         }
+        <a
+          href={headerWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gps-green px-4 py-2 text-sm font-semibold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold md:mt-0 md:ms-2"
+        >
+          WhatsApp
+        </a>
       </div>
     </div>
   </nav>
 </header>
+
+<script>
+  const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const panel = document.getElementById("mobile-nav-panel");
+  const iconOpen = document.getElementById("menu-icon-open");
+  const iconClose = document.getElementById("menu-icon-close");
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !panel || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    toggleBtn.setAttribute(
+      "aria-label",
+      open ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation",
+    );
+    panel.classList.toggle("hidden", !open);
+    iconOpen.classList.toggle("hidden", open);
+    iconClose.classList.toggle("hidden", !open);
+  }
+
+  toggleBtn?.addEventListener("click", () => {
+    const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isExpanded);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setMenuOpen(false);
+    }
+  });
+
+  panel?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+</script>

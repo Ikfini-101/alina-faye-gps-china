@@ -1,35 +1,371 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import { SITE } from "@data/constants";
+import HeroSectionAlt from "@components/sections/landing/HeroSectionAlt.astro";
+import {
+  BRAND,
+  CONTACT_CONTENT,
+  PAGES_META,
+  buildWhatsAppUrl,
+} from "@/config/gps";
 
-const pageTitle = `Contact | ${SITE.title}`;
+const directWhatsappUrl = buildWhatsAppUrl(
+  "Bonjour GPS, je vous contacte depuis la page Contact. Mon pays : … Mon projet : …",
+);
 ---
 
 <MainLayout
-  title={pageTitle}
+  title={PAGES_META.contact.title}
+  customDescription={PAGES_META.contact.description}
+  customOgTitle={PAGES_META.contact.title}
+  originPage="Contact"
   lang="fr"
-  customDescription="Contactez Global Partner Services sur WhatsApp pour sécuriser vos achats en Chine."
-  customOgTitle={pageTitle}
 >
-  <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-    <h1 class="text-3xl font-bold text-neutral-900 sm:text-4xl">Contact</h1>
-    <p class="mt-4 text-neutral-700">
-      Échangez directement avec notre équipe sur WhatsApp pour toute demande de
-      devis, de vérification de fournisseur ou d'expédition.
-    </p>
-    <div class="mt-8 rounded-2xl border border-neutral-200 bg-white p-6">
-      <p class="text-sm font-semibold text-neutral-600">WhatsApp</p>
-      <p class="mt-1 text-xl font-bold text-gps-green">
-        {SITE.whatsappDisplay}
-      </p>
-      <a
-        href={SITE.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gps-green px-6 py-3 text-sm font-bold text-white transition hover:opacity-90"
+  <section class="py-10 sm:py-14">
+    <div class="max-w-2xl">
+      <h1
+        class="text-balance font-heading text-3xl font-extrabold leading-tight tracking-tight text-gps-ink sm:text-4xl lg:text-5xl"
       >
-        Ouvrir WhatsApp
-      </a>
+        {CONTACT_CONTENT.title}
+      </h1>
+      <p class="mt-4 text-pretty text-base leading-relaxed text-neutral-700 sm:text-lg">
+        {CONTACT_CONTENT.subTitle}
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+      <!-- Formulaire client-side vers WhatsApp -->
+      <div class="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8 lg:col-span-7">
+        <form
+          id="gps-contact-form"
+          novalidate
+          data-whatsapp-base={BRAND.whatsappUrl}
+          class="space-y-5"
+        >
+          <div>
+            <label
+              for="contact-name"
+              class="block text-sm font-semibold text-gps-ink"
+            >
+              Nom <span class="text-red-700" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              placeholder="Votre nom complet"
+              aria-describedby="error-name"
+              class="mt-1.5 block min-h-[48px] w-full rounded-xl border border-neutral-300 bg-gps-bg/40 px-4 py-3 text-base text-gps-ink placeholder:text-neutral-500 focus:border-gps-green focus:bg-white focus:ring-2 focus:ring-gps-green/20"
+            />
+            <p
+              id="error-name"
+              role="alert"
+              class="mt-1.5 hidden text-sm font-medium text-red-700"
+            ></p>
+          </div>
+
+          <div>
+            <label
+              for="contact-country"
+              class="block text-sm font-semibold text-gps-ink"
+            >
+              Pays
+            </label>
+            <input
+              id="contact-country"
+              name="country"
+              type="text"
+              autocomplete="country-name"
+              placeholder="Ex. Sénégal, Côte d’Ivoire, France…"
+              class="mt-1.5 block min-h-[48px] w-full rounded-xl border border-neutral-300 bg-gps-bg/40 px-4 py-3 text-base text-gps-ink placeholder:text-neutral-500 focus:border-gps-green focus:bg-white focus:ring-2 focus:ring-gps-green/20"
+            />
+          </div>
+
+          <div>
+            <label
+              for="contact-need"
+              class="block text-sm font-semibold text-gps-ink"
+            >
+              Besoin <span class="text-red-700" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="contact-need"
+              name="need"
+              required
+              aria-describedby="error-need"
+              class="mt-1.5 block min-h-[48px] w-full rounded-xl border border-neutral-300 bg-gps-bg/40 px-4 py-3 text-base text-gps-ink focus:border-gps-green focus:bg-white focus:ring-2 focus:ring-gps-green/20"
+            >
+              <option value="">Choisissez un sujet…</option>
+              {
+                CONTACT_CONTENT.needOptions.map((option) => (
+                  <option value={option}>{option}</option>
+                ))
+              }
+            </select>
+            <p
+              id="error-need"
+              role="alert"
+              class="mt-1.5 hidden text-sm font-medium text-red-700"
+            ></p>
+          </div>
+
+          <div>
+            <label
+              for="contact-message"
+              class="block text-sm font-semibold text-gps-ink"
+            >
+              Message <span class="text-red-700" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Décrivez votre produit, votre quantité estimée ou votre projet…"
+              aria-describedby="error-message"
+              class="mt-1.5 block w-full rounded-xl border border-neutral-300 bg-gps-bg/40 px-4 py-3 text-base text-gps-ink placeholder:text-neutral-500 focus:border-gps-green focus:bg-white focus:ring-2 focus:ring-gps-green/20"
+            ></textarea>
+            <p
+              id="error-message"
+              role="alert"
+              class="mt-1.5 hidden text-sm font-medium text-red-700"
+            ></p>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-gps-green px-6 py-3 text-base font-bold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold"
+          >
+            {CONTACT_CONTENT.submitLabel}
+          </button>
+
+          <p class="text-xs leading-relaxed text-neutral-600">
+            {CONTACT_CONTENT.privacyNotice}
+          </p>
+
+          <div
+            id="whatsapp-fallback-box"
+            class="hidden rounded-2xl border border-gps-green/25 bg-gps-green-soft p-4 text-sm text-gps-ink"
+            aria-live="polite"
+          >
+            <p class="font-semibold">
+              Votre message est prêt pour WhatsApp.
+            </p>
+            <p class="mt-1 text-neutral-700">
+              Si la fenêtre ne s'est pas ouverte automatiquement, utilisez le
+              lien ci-dessous.
+            </p>
+            <a
+              id="whatsapp-fallback-link"
+              href={directWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gps-green px-4 py-2 font-semibold text-white outline-hidden hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold"
+            >
+              Ouvrir la discussion WhatsApp
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Coordonnées directes -->
+      <aside class="space-y-5 lg:col-span-5">
+        <div class="rounded-3xl border border-neutral-200 bg-white p-6">
+          <h2 class="font-heading text-lg font-bold text-gps-ink">
+            WhatsApp professionnel
+          </h2>
+          <p
+            id="gps-phone-number"
+            class="mt-2 select-all text-2xl font-extrabold tracking-tight text-gps-green"
+          >
+            {BRAND.whatsappDisplay}
+          </p>
+          <p class="mt-2 text-sm text-neutral-600">
+            {CONTACT_CONTENT.fallbackHint}
+          </p>
+          <div class="mt-5 flex flex-col gap-2.5 sm:flex-row lg:flex-col">
+            <a
+              href={directWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-gps-green px-5 py-3 text-sm font-semibold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold"
+            >
+              Ouvrir WhatsApp
+            </a>
+            <button
+              type="button"
+              id="copy-phone-btn"
+              data-copy-phone={BRAND.whatsappDisplay}
+              data-label-default={CONTACT_CONTENT.fallbackCopyLabel}
+              data-label-copied={CONTACT_CONTENT.fallbackCopiedLabel}
+              class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-gps-ink outline-hidden transition hover:border-gps-green hover:text-gps-green focus-visible:ring-3 focus-visible:ring-gps-green/40"
+            >
+              {CONTACT_CONTENT.fallbackCopyLabel}
+            </button>
+          </div>
+          <p
+            id="copy-phone-status"
+            class="mt-2 min-h-[20px] text-xs font-medium text-gps-green"
+            aria-live="polite"
+          ></p>
+        </div>
+
+        <div class="rounded-3xl border border-neutral-200 bg-white p-6 space-y-4">
+          <div>
+            <h2 class="font-heading text-lg font-bold text-gps-ink">
+              Nos implantations
+            </h2>
+          </div>
+          <dl class="space-y-3 text-sm">
+            <div class="border-b border-neutral-100 pb-3">
+              <dt class="font-semibold text-gps-green">Bureau de sourcing</dt>
+              <dd class="mt-0.5 text-neutral-700">{BRAND.locations.china}</dd>
+            </div>
+            <div class="border-b border-neutral-100 pb-3">
+              <dt class="font-semibold text-gps-green">Local de réception</dt>
+              <dd class="mt-0.5 text-neutral-700">{BRAND.locations.senegal}</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-gps-green">TikTok officiel</dt>
+              <dd class="mt-0.5">
+                <a
+                  href={BRAND.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[36px] items-center font-medium text-gps-ink underline decoration-gps-gold decoration-2 underline-offset-4 hover:text-gps-green"
+                >
+                  {BRAND.tiktokHandle}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
     </div>
   </section>
+
+  <HeroSectionAlt
+    title={BRAND.finalTagline}
+    subTitle={BRAND.slogan}
+    originPage="Contact"
+  />
 </MainLayout>
+
+<script>
+  const form = document.getElementById("gps-contact-form") as HTMLFormElement | null;
+  const nameInput = document.getElementById("contact-name") as HTMLInputElement | null;
+  const countryInput = document.getElementById("contact-country") as HTMLInputElement | null;
+  const needSelect = document.getElementById("contact-need") as HTMLSelectElement | null;
+  const messageInput = document.getElementById("contact-message") as HTMLTextAreaElement | null;
+
+  const errorName = document.getElementById("error-name");
+  const errorNeed = document.getElementById("error-need");
+  const errorMessage = document.getElementById("error-message");
+
+  const fallbackBox = document.getElementById("whatsapp-fallback-box");
+  const fallbackLink = document.getElementById("whatsapp-fallback-link") as HTMLAnchorElement | null;
+
+  // Pré-remplissage du besoin si ?besoin=... est présent dans l'URL
+  const params = new URLSearchParams(window.location.search);
+  const presetNeed = params.get("besoin");
+  if (presetNeed && needSelect) {
+    const match = Array.from(needSelect.options).find(
+      (opt) => opt.value.toLowerCase() === presetNeed.toLowerCase(),
+    );
+    if (match) needSelect.value = match.value;
+  }
+
+  function setFieldError(
+    field: HTMLElement | null,
+    errorEl: HTMLElement | null,
+    text: string,
+  ) {
+    if (!field || !errorEl) return;
+    if (text) {
+      errorEl.textContent = text;
+      errorEl.classList.remove("hidden");
+      field.setAttribute("aria-invalid", "true");
+    } else {
+      errorEl.textContent = "";
+      errorEl.classList.add("hidden");
+      field.removeAttribute("aria-invalid");
+    }
+  }
+
+  nameInput?.addEventListener("input", () => setFieldError(nameInput, errorName, ""));
+  needSelect?.addEventListener("change", () => setFieldError(needSelect, errorNeed, ""));
+  messageInput?.addEventListener("input", () => setFieldError(messageInput, errorMessage, ""));
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const whatsappBase = form.dataset.whatsappBase || "";
+    const nameVal = nameInput?.value.trim() || "";
+    const countryVal = countryInput?.value.trim() || "";
+    const needVal = needSelect?.value.trim() || "";
+    const messageVal = messageInput?.value.trim() || "";
+
+    let firstInvalid: HTMLElement | null = null;
+
+    if (!nameVal) {
+      setFieldError(nameInput, errorName, "Veuillez indiquer votre nom.");
+      firstInvalid = firstInvalid || nameInput;
+    } else {
+      setFieldError(nameInput, errorName, "");
+    }
+
+    if (!needVal) {
+      setFieldError(needSelect, errorNeed, "Veuillez sélectionner votre besoin.");
+      firstInvalid = firstInvalid || needSelect;
+    } else {
+      setFieldError(needSelect, errorNeed, "");
+    }
+
+    if (!messageVal) {
+      setFieldError(messageInput, errorMessage, "Veuillez décrire brièvement votre message.");
+      firstInvalid = firstInvalid || messageInput;
+    } else {
+      setFieldError(messageInput, errorMessage, "");
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const lines = [
+      "Bonjour GPS, je vous contacte depuis la page Contact.",
+      `Nom : ${nameVal}`,
+    ];
+    if (countryVal) lines.push(`Pays : ${countryVal}`);
+    lines.push(`Besoin : ${needVal}`);
+    lines.push(`Message : ${messageVal}`);
+
+    const url = `${whatsappBase}?text=${encodeURIComponent(lines.join("\n"))}`;
+    if (fallbackLink) fallbackLink.href = url;
+    fallbackBox?.classList.remove("hidden");
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+
+  // Copie du numéro WhatsApp
+  const copyBtn = document.getElementById("copy-phone-btn");
+  const copyStatus = document.getElementById("copy-phone-status");
+  copyBtn?.addEventListener("click", async () => {
+    const phone = copyBtn.dataset.copyPhone || "";
+    const copiedLabel = copyBtn.dataset.labelCopied || "Numéro copié";
+    const defaultLabel = copyBtn.dataset.labelDefault || "Copier le numéro";
+    try {
+      await navigator.clipboard.writeText(phone);
+      copyBtn.textContent = copiedLabel;
+      if (copyStatus) copyStatus.textContent = `${phone} copié dans le presse-papiers.`;
+      window.setTimeout(() => {
+        copyBtn.textContent = defaultLabel;
+      }, 2500);
+    } catch {
+      if (copyStatus) {
+        copyStatus.textContent = `Copiez manuellement ce numéro : ${phone}`;
+      }
+    }
+  });
+</script>
