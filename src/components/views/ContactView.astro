@@ -1,0 +1,392 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import HeroSectionAlt from "@components/sections/landing/HeroSectionAlt.astro";
+import { BRAND, getLocalizedContent, type Locale } from "@/config/gps";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "fr" } = Astro.props;
+const t = getLocalizedContent(lang);
+const c = t.contact;
+---
+
+<MainLayout
+  title={t.meta.contact.title}
+  customDescription={t.meta.contact.description}
+  customOgTitle={t.meta.contact.title}
+  originPage={c.originPage}
+  lang={lang}
+>
+  <section class="glass-panel px-6 py-8 sm:px-10 sm:py-12">
+    <div class="max-w-2xl">
+      <h1
+        class="text-balance font-heading text-3xl font-extrabold leading-tight tracking-tight text-gps-ink dark:text-white sm:text-4xl lg:text-5xl"
+      >
+        {c.title}
+      </h1>
+      <p class="mt-4 text-pretty text-base leading-relaxed text-neutral-800 dark:text-neutral-200 sm:text-lg">
+        {c.subTitle}
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 lg:col-span-7">
+        <form
+          id="gps-contact-form"
+          novalidate
+          data-whatsapp-base={BRAND.whatsappUrl}
+          data-err-name={c.errors.name}
+          data-err-need={c.errors.need}
+          data-err-message={c.errors.message}
+          data-greeting={c.formGreeting}
+          data-field-name={c.formFields.name}
+          data-field-country={c.formFields.country}
+          data-field-need={c.formFields.need}
+          data-field-message={c.formFields.message}
+          class="space-y-5"
+        >
+          <div>
+            <label
+              for="contact-name"
+              class="block text-sm font-semibold text-gps-ink dark:text-white"
+            >
+              {c.labels.name} <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              placeholder={c.labels.namePlaceholder}
+              aria-describedby="error-name"
+              class="mt-1.5 block min-h-[48px] w-full rounded-xl border border-neutral-300 bg-white/85 px-4 py-3 text-base text-gps-ink placeholder:text-neutral-500 focus:border-gps-green focus:bg-white focus:ring-2 focus:ring-gps-green/20 dark:border-white/20 dark:bg-[#0e1a12]/80 dark:text-white dark:placeholder:text-neutral-400 dark:focus:border-gps-gold dark:focus:ring-gps-gold/25"
+            />
+            <p
+              id="error-name"
+              role="alert"
+              class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-300"
+            ></p>
+          </div>
+
+          <div>
+            <label
+              for="contact-country"
+              class="block text-sm font-semibold text-gps-ink dark:text-white"
+            >
+              {c.labels.country}
+            </label>
+            <input
+              id="contact-country"
+              name="country"
+              type="text"
+              autocomplete="country-name"
+              placeholder={c.labels.countryPlaceholder}
+              class="mt-1.5 block min-h-[48px] w-full rounded-xl border border-neutral-300 bg-white/85 px-4 py-3 text-base text-gps-ink placeholder:text-neutral-500 focus:border-gps-green focus:bg-white focus:ring-2 focus:ring-gps-green/20 dark:border-white/20 dark:bg-[#0e1a12]/80 dark:text-white dark:placeholder:text-neutral-400 dark:focus:border-gps-gold dark:focus:ring-gps-gold/25"
+            />
+          </div>
+
+          <div>
+            <label
+              for="contact-need"
+              class="block text-sm font-semibold text-gps-ink dark:text-white"
+            >
+              {c.labels.need} <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="contact-need"
+              name="need"
+              required
+              aria-describedby="error-need"
+              class="mt-1.5 block min-h-[48px] w-full rounded-xl border border-neutral-300 bg-white/85 px-4 py-3 text-base text-gps-ink focus:border-gps-green focus:bg-white focus:ring-2 focus:ring-gps-green/20 dark:border-white/20 dark:bg-[#0e1a12]/80 dark:text-white dark:focus:border-gps-gold dark:focus:ring-gps-gold/25"
+            >
+              <option value="">{c.labels.needPlaceholder}</option>
+              {
+                c.needOptions.map((option) => (
+                  <option value={option}>{option}</option>
+                ))
+              }
+            </select>
+            <p
+              id="error-need"
+              role="alert"
+              class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-300"
+            ></p>
+          </div>
+
+          <div>
+            <label
+              for="contact-message"
+              class="block text-sm font-semibold text-gps-ink dark:text-white"
+            >
+              {c.labels.message} <span class="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              required
+              placeholder={c.labels.messagePlaceholder}
+              aria-describedby="error-message"
+              class="mt-1.5 block w-full rounded-xl border border-neutral-300 bg-white/85 px-4 py-3 text-base text-gps-ink placeholder:text-neutral-500 focus:border-gps-green focus:bg-white focus:ring-2 focus:ring-gps-green/20 dark:border-white/20 dark:bg-[#0e1a12]/80 dark:text-white dark:placeholder:text-neutral-400 dark:focus:border-gps-gold dark:focus:ring-gps-gold/25"
+            ></textarea>
+            <p
+              id="error-message"
+              role="alert"
+              class="mt-1.5 hidden text-sm font-medium text-red-700 dark:text-red-300"
+            ></p>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-gps-green px-6 py-3 text-base font-bold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold dark:bg-gps-gold dark:text-gps-ink dark:hover:brightness-95"
+          >
+            {c.submitLabel}
+          </button>
+
+          <p class="text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
+            {c.privacyNotice}
+          </p>
+
+          <div
+            id="whatsapp-fallback-box"
+            class="hidden rounded-2xl border border-gps-green/25 bg-gps-green-soft/90 p-4 text-sm text-gps-ink dark:border-gps-gold/40 dark:bg-gps-green/60 dark:text-white"
+            aria-live="polite"
+          >
+            <p class="font-semibold">{c.fallbackTitle}</p>
+            <p class="mt-1 text-neutral-800 dark:text-neutral-200">
+              {c.fallbackDesc}
+            </p>
+            <a
+              id="whatsapp-fallback-link"
+              href={c.directWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gps-green px-4 py-2 font-semibold text-white outline-hidden hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold dark:bg-gps-gold dark:text-gps-ink dark:hover:brightness-95"
+            >
+              {c.fallbackBtn}
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <aside class="space-y-5 lg:col-span-5">
+        <div class="glass-card rounded-3xl p-6">
+          <h2 class="font-heading text-lg font-bold text-gps-ink dark:text-white">
+            {c.phoneCardTitle}
+          </h2>
+          <p
+            id="gps-phone-number"
+            class="mt-2 select-all text-2xl font-extrabold tracking-tight text-gps-green dark:text-gps-gold"
+          >
+            {BRAND.whatsappDisplay}
+          </p>
+          <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-200">
+            {c.fallbackHint}
+          </p>
+          <div class="mt-5 flex flex-col gap-2.5 sm:flex-row lg:flex-col">
+            <a
+              href={c.directWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-gps-green px-5 py-3 text-sm font-semibold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold dark:bg-gps-gold dark:text-gps-ink dark:hover:brightness-95"
+            >
+              {c.openWhatsappBtn}
+            </a>
+            <button
+              type="button"
+              id="copy-phone-btn"
+              data-copy-phone={BRAND.whatsappDisplay}
+              data-label-default={c.copyLabel}
+              data-label-copied={c.copiedLabel}
+              data-copied-toast={c.copiedToast}
+              data-manual-toast={c.copyManualToast}
+              class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-gps-green/25 bg-white/75 px-5 py-2.5 text-sm font-semibold text-gps-ink outline-hidden transition hover:border-gps-green hover:text-gps-green focus-visible:ring-3 focus-visible:ring-gps-green/40 dark:border-white/25 dark:bg-white/10 dark:text-white dark:ring-gps-gold dark:hover:border-gps-gold dark:hover:text-gps-gold"
+            >
+              {c.copyLabel}
+            </button>
+          </div>
+          <p
+            id="copy-phone-status"
+            class="mt-2 min-h-[20px] text-xs font-medium text-gps-green dark:text-gps-gold"
+            aria-live="polite"
+          ></p>
+        </div>
+
+        <div class="glass-card space-y-4 rounded-3xl p-6">
+          <div>
+            <h2 class="font-heading text-lg font-bold text-gps-ink dark:text-white">
+              {c.locationsTitle}
+            </h2>
+          </div>
+          <dl class="space-y-3 text-sm">
+            <div class="border-b border-gps-green/10 pb-3 dark:border-white/10">
+              <dt class="font-semibold text-gps-green dark:text-gps-gold">
+                {c.sourcingOfficeLabel}
+              </dt>
+              <dd class="mt-0.5 text-neutral-800 dark:text-neutral-200">
+                {t.brand.locations.china}
+              </dd>
+            </div>
+            <div class="border-b border-gps-green/10 pb-3 dark:border-white/10">
+              <dt class="font-semibold text-gps-green dark:text-gps-gold">
+                {c.receptionDeskLabel}
+              </dt>
+              <dd class="mt-0.5 text-neutral-800 dark:text-neutral-200">
+                {t.brand.locations.senegal}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-gps-green dark:text-gps-gold">
+                {c.tiktokOfficialLabel}
+              </dt>
+              <dd class="mt-0.5">
+                <a
+                  href={BRAND.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[36px] items-center font-medium text-gps-ink underline decoration-gps-gold decoration-2 underline-offset-4 hover:text-gps-green dark:text-white dark:hover:text-gps-gold"
+                >
+                  {BRAND.tiktokHandle}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <HeroSectionAlt
+    title={t.brand.finalTagline}
+    subTitle={t.brand.slogan}
+    originPage={c.originPage}
+    lang={lang}
+  />
+</MainLayout>
+
+<script>
+  const form = document.getElementById("gps-contact-form") as HTMLFormElement | null;
+  const nameInput = document.getElementById("contact-name") as HTMLInputElement | null;
+  const countryInput = document.getElementById("contact-country") as HTMLInputElement | null;
+  const needSelect = document.getElementById("contact-need") as HTMLSelectElement | null;
+  const messageInput = document.getElementById("contact-message") as HTMLTextAreaElement | null;
+
+  const errorName = document.getElementById("error-name");
+  const errorNeed = document.getElementById("error-need");
+  const errorMessage = document.getElementById("error-message");
+
+  const fallbackBox = document.getElementById("whatsapp-fallback-box");
+  const fallbackLink = document.getElementById("whatsapp-fallback-link") as HTMLAnchorElement | null;
+
+  const params = new URLSearchParams(window.location.search);
+  const presetNeed = params.get("besoin") || params.get("need");
+  if (presetNeed && needSelect) {
+    const match = Array.from(needSelect.options).find(
+      (opt) => opt.value.toLowerCase() === presetNeed.toLowerCase(),
+    );
+    if (match) needSelect.value = match.value;
+  }
+
+  function setFieldError(
+    field: HTMLElement | null,
+    errorEl: HTMLElement | null,
+    text: string,
+  ) {
+    if (!field || !errorEl) return;
+    if (text) {
+      errorEl.textContent = text;
+      errorEl.classList.remove("hidden");
+      field.setAttribute("aria-invalid", "true");
+    } else {
+      errorEl.textContent = "";
+      errorEl.classList.add("hidden");
+      field.removeAttribute("aria-invalid");
+    }
+  }
+
+  nameInput?.addEventListener("input", () => setFieldError(nameInput, errorName, ""));
+  needSelect?.addEventListener("change", () => setFieldError(needSelect, errorNeed, ""));
+  messageInput?.addEventListener("input", () => setFieldError(messageInput, errorMessage, ""));
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const whatsappBase = form.dataset.whatsappBase || "";
+    const errNameText = form.dataset.errName || "Please enter your name.";
+    const errNeedText = form.dataset.errNeed || "Please select your need.";
+    const errMsgText = form.dataset.errMessage || "Please enter a message.";
+    const greeting = form.dataset.greeting || "Hello GPS.";
+    const fName = form.dataset.fieldName || "Name";
+    const fCountry = form.dataset.fieldCountry || "Country";
+    const fNeed = form.dataset.fieldNeed || "Need";
+    const fMsg = form.dataset.fieldMessage || "Message";
+
+    const nameVal = nameInput?.value.trim() || "";
+    const countryVal = countryInput?.value.trim() || "";
+    const needVal = needSelect?.value.trim() || "";
+    const messageVal = messageInput?.value.trim() || "";
+
+    let firstInvalid: HTMLElement | null = null;
+
+    if (!nameVal) {
+      setFieldError(nameInput, errorName, errNameText);
+      firstInvalid = firstInvalid || nameInput;
+    } else {
+      setFieldError(nameInput, errorName, "");
+    }
+
+    if (!needVal) {
+      setFieldError(needSelect, errorNeed, errNeedText);
+      firstInvalid = firstInvalid || needSelect;
+    } else {
+      setFieldError(needSelect, errorNeed, "");
+    }
+
+    if (!messageVal) {
+      setFieldError(messageInput, errorMessage, errMsgText);
+      firstInvalid = firstInvalid || messageInput;
+    } else {
+      setFieldError(messageInput, errorMessage, "");
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const lines = [greeting, `${fName} : ${nameVal}`];
+    if (countryVal) lines.push(`${fCountry} : ${countryVal}`);
+    lines.push(`${fNeed} : ${needVal}`);
+    lines.push(`${fMsg} : ${messageVal}`);
+
+    const url = `${whatsappBase}?text=${encodeURIComponent(lines.join("\n"))}`;
+    if (fallbackLink) fallbackLink.href = url;
+    fallbackBox?.classList.remove("hidden");
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+
+  const copyBtn = document.getElementById("copy-phone-btn");
+  const copyStatus = document.getElementById("copy-phone-status");
+  copyBtn?.addEventListener("click", async () => {
+    const phone = copyBtn.dataset.copyPhone || "";
+    const copiedLabel = copyBtn.dataset.labelCopied || "Copied";
+    const defaultLabel = copyBtn.dataset.labelDefault || "Copy number";
+    const copiedToast = copyBtn.dataset.copiedToast || "copied.";
+    const manualToast = copyBtn.dataset.manualToast || "Copy manually:";
+    try {
+      await navigator.clipboard.writeText(phone);
+      copyBtn.textContent = copiedLabel;
+      if (copyStatus) copyStatus.textContent = `${phone} ${copiedToast}`;
+      window.setTimeout(() => {
+        copyBtn.textContent = defaultLabel;
+      }, 2500);
+    } catch {
+      if (copyStatus) {
+        copyStatus.textContent = `${manualToast} ${phone}`;
+      }
+    }
+  });
+</script>

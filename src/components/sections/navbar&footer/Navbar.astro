@@ -2,11 +2,15 @@
 import NavLink from "@components/ui/links/NavLink.astro";
 import BrandLogo from "@components/BrandLogo.astro";
 import ThemeToggle from "@components/ui/ThemeToggle.astro";
-import { BRAND, NAVIGATION, buildWhatsAppUrl } from "@/config/gps";
+import LanguageSwitch from "@components/ui/LanguageSwitch.astro";
+import { getLocalizedContent, type Locale } from "@/config/gps";
 
-const headerWhatsappUrl = buildWhatsAppUrl(
-  "Bonjour GPS, je souhaite échanger sur un projet d'achat en Chine.",
-);
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "fr" } = Astro.props;
+const t = getLocalizedContent(lang);
 ---
 
 <header
@@ -14,25 +18,31 @@ const headerWhatsappUrl = buildWhatsAppUrl(
 >
   <nav
     class="glass-nav relative w-full rounded-2xl px-4 py-2 md:flex md:items-center md:justify-between md:px-6 md:py-1.5 lg:px-8"
-    aria-label="Navigation principale"
+    aria-label={t.brand.ui.navAriaLabel}
   >
     <div class="flex items-center justify-between gap-2">
       <a
         class="flex-none rounded-lg outline-hidden ring-gps-green/40 focus-visible:ring-3 dark:ring-gps-gold"
-        href="/"
-        aria-label={`${BRAND.name} — Accueil`}
+        href={t.routes.home}
+        aria-label={`${t.brand.name} — ${t.brand.ui.homeAriaSuffix}`}
       >
         <BrandLogo class="py-0.5" />
       </a>
-      <div class="flex items-center gap-2 md:hidden">
-        <ThemeToggle />
+      <div class="flex items-center gap-1.5 md:hidden">
+        <LanguageSwitch lang={lang} />
+        <ThemeToggle
+          labelToDark={t.brand.ui.themeToDark}
+          labelToLight={t.brand.ui.themeToLight}
+        />
         <button
           id="mobile-menu-toggle"
           type="button"
           class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gps-green/15 bg-white/60 text-gps-ink outline-hidden transition hover:bg-white/90 focus-visible:ring-3 focus-visible:ring-gps-green/40 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:focus-visible:ring-gps-gold"
           aria-expanded="false"
           aria-controls="mobile-nav-panel"
-          aria-label="Ouvrir le menu de navigation"
+          aria-label={t.brand.ui.openMenuLabel}
+          data-label-open={t.brand.ui.openMenuLabel}
+          data-label-close={t.brand.ui.closeMenuLabel}
         >
           <svg
             id="menu-icon-open"
@@ -73,18 +83,22 @@ const headerWhatsappUrl = buildWhatsAppUrl(
 
     <div id="mobile-nav-panel" class="hidden grow basis-full md:block">
       <div
-        class="mt-3 flex flex-col gap-y-1 border-t border-neutral-200/80 pt-3 pb-2 dark:border-white/15 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-4 md:gap-y-0 md:border-t-0 md:pt-0 md:pb-0 md:ps-6 lg:gap-x-5"
+        class="mt-3 flex flex-col gap-y-1 border-t border-neutral-200/80 pt-3 pb-2 dark:border-white/15 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-3 md:gap-y-0 md:border-t-0 md:pt-0 md:pb-0 md:ps-4 lg:gap-x-5"
       >
         {
-          NAVIGATION.navBarLinks.map((link) => (
+          t.navigation.navBarLinks.map((link) => (
             <NavLink url={link.url} name={link.name} />
           ))
         }
-        <div class="hidden md:flex md:items-center md:gap-2">
-          <ThemeToggle />
+        <div class="hidden md:flex md:items-center md:gap-2 md:ps-1">
+          <LanguageSwitch lang={lang} />
+          <ThemeToggle
+            labelToDark={t.brand.ui.themeToDark}
+            labelToLight={t.brand.ui.themeToLight}
+          />
         </div>
         <a
-          href={headerWhatsappUrl}
+          href={t.brand.headerWhatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gps-green px-4 py-2 text-sm font-semibold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold dark:bg-gps-gold dark:text-gps-ink dark:hover:brightness-95 md:mt-0 md:ms-1"
@@ -104,11 +118,10 @@ const headerWhatsappUrl = buildWhatsAppUrl(
 
   function setMenuOpen(open: boolean) {
     if (!toggleBtn || !panel || !iconOpen || !iconClose) return;
+    const openLabel = toggleBtn.dataset.labelOpen || "Open navigation menu";
+    const closeLabel = toggleBtn.dataset.labelClose || "Close navigation menu";
     toggleBtn.setAttribute("aria-expanded", String(open));
-    toggleBtn.setAttribute(
-      "aria-label",
-      open ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation",
-    );
+    toggleBtn.setAttribute("aria-label", open ? closeLabel : openLabel);
     panel.classList.toggle("hidden", !open);
     iconOpen.classList.toggle("hidden", open);
     iconClose.classList.toggle("hidden", !open);

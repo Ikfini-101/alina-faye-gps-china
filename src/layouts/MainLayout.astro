@@ -4,14 +4,14 @@ import Navbar from "@components/sections/navbar&footer/Navbar.astro";
 import FooterSection from "@components/sections/navbar&footer/FooterSection.astro";
 import FloatingWhatsApp from "@components/ui/buttons/FloatingWhatsApp.astro";
 import BackgroundVideo from "@components/ui/BackgroundVideo.astro";
-import { BRAND } from "@/config/gps";
+import { BRAND, type Locale } from "@/config/gps";
 import "@styles/global.css";
 
 interface Props {
   title?: string;
   meta?: string;
   structuredData?: object;
-  lang?: "fr" | "en";
+  lang?: Locale;
   customDescription?: string | null;
   customOgTitle?: string | null;
   originPage?: string;
@@ -49,6 +49,7 @@ const {
       structuredData={structuredData}
       customDescription={customDescription}
       customOgTitle={customOgTitle}
+      lang={lang}
     />
     <title>{title}</title>
     <script>
@@ -60,13 +61,13 @@ const {
   >
     <BackgroundVideo />
     <div class="mx-auto w-full max-w-[85rem] flex-grow px-4 sm:px-6 lg:px-8">
-      <Navbar />
+      <Navbar lang={lang} />
       <main class="space-y-6 py-4 sm:space-y-8 sm:py-6">
         <slot />
       </main>
     </div>
-    <FooterSection />
-    <FloatingWhatsApp originPage={originPage} />
+    <FooterSection lang={lang} />
+    <FloatingWhatsApp originPage={originPage} lang={lang} />
     <style>
       .scrollbar-hide::-webkit-scrollbar {
         display: none;

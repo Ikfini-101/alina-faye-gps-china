@@ -139,7 +139,7 @@
   }
 }
 
-/* --- LIQUID GLASS GPS (inspiré de Toolubaay, calibré WCAG AA & 60 fps mobile) --- */
+/* --- LIQUID GLASS GPS (calibré WCAG AA & 60 fps mobile) --- */
 @layer components {
   .gps-bg-veil {
     background: linear-gradient(

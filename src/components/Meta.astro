@@ -1,31 +1,36 @@
 ---
 import { getImage } from "astro:assets";
 import { OG, SEO, SITE } from "@data/constants";
+import { getAlternateUrl, type Locale } from "@/config/gps";
 import faviconSvgSrc from "@images/icon.svg";
 import faviconSrc from "@images/icon.png";
 
-const defaultProps = {
-  meta: SITE.description,
-  structuredData: SEO.structuredData,
-  customDescription: null,
-  customOgTitle: null,
-};
+interface Props {
+  meta?: string;
+  structuredData?: object;
+  customDescription?: string | null;
+  customOgTitle?: string | null;
+  lang?: Locale;
+}
 
 const {
-  meta = defaultProps.meta,
-  structuredData = defaultProps.structuredData,
-  customDescription = defaultProps.customDescription,
-  customOgTitle = defaultProps.customOgTitle,
+  meta = SITE.description,
+  structuredData = SEO.structuredData,
+  customDescription = null,
+  customOgTitle = null,
+  lang = "fr",
 } = Astro.props;
 
+const siteBase = Astro.site || Astro.url.origin;
 const description = customDescription || meta;
 const ogTitle = customOgTitle || OG.title;
 const ogDescription = customDescription || OG.description;
+const ogLocale = lang === "en" ? "en_US" : "fr_FR";
+const ogLocaleAlt = lang === "en" ? "fr_FR" : "en_US";
 
-const canonical = new URL(
-  Astro.url.pathname,
-  Astro.site || Astro.url.origin,
-).href;
+const canonical = new URL(Astro.url.pathname, siteBase).href;
+const frHref = new URL(getAlternateUrl(Astro.url.pathname, "fr"), siteBase).href;
+const enHref = new URL(getAlternateUrl(Astro.url.pathname, "en"), siteBase).href;
 
 const socialImageRes = await getImage({
   src: OG.image,
@@ -33,10 +38,7 @@ const socialImageRes = await getImage({
   height: 630,
   format: "png",
 });
-const socialImage = new URL(
-  socialImageRes.src,
-  Astro.site || Astro.url.origin,
-).href;
+const socialImage = new URL(socialImageRes.src, siteBase).href;
 
 const faviconSvg = await getImage({
   src: faviconSvgSrc,
@@ -69,8 +71,12 @@ const appleTouchIcon = await getImage({
 />
 <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 <link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="fr" href={frHref} />
+<link rel="alternate" hreflang="en" href={enHref} />
+<link rel="alternate" hreflang="x-default" href={frHref} />
 
-<meta property="og:locale" content="fr_FR" />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:locale:alternate" content={ogLocaleAlt} />
 <meta property="og:url" content={canonical} />
 <meta property="og:type" content="website" />
 <meta property="og:title" content={ogTitle} />

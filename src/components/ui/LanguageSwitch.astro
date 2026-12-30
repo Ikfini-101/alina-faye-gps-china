@@ -1,0 +1,45 @@
+---
+import { getAlternateUrl, type Locale } from "@/config/gps";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "fr" } = Astro.props;
+const frUrl = getAlternateUrl(Astro.url.pathname, "fr");
+const enUrl = getAlternateUrl(Astro.url.pathname, "en");
+const navLabel = lang === "en" ? "Language switcher" : "Choix de la langue";
+---
+
+<div
+  role="group"
+  aria-label={navLabel}
+  class="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-gps-green/15 bg-white/60 p-0.5 text-xs font-bold dark:border-white/20 dark:bg-white/10"
+>
+  <a
+    href={frUrl}
+    hreflang="fr"
+    aria-label="Français"
+    aria-current={lang === "fr" ? "page" : undefined}
+    class={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-[10px] px-2 transition outline-hidden focus-visible:ring-2 focus-visible:ring-gps-gold ${
+      lang === "fr"
+        ? "bg-gps-green text-white dark:bg-gps-gold dark:text-gps-ink"
+        : "text-gps-ink hover:text-gps-green dark:text-neutral-200 dark:hover:text-gps-gold"
+    }`}
+  >
+    FR
+  </a>
+  <a
+    href={enUrl}
+    hreflang="en"
+    aria-label="English"
+    aria-current={lang === "en" ? "page" : undefined}
+    class={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-[10px] px-2 transition outline-hidden focus-visible:ring-2 focus-visible:ring-gps-gold ${
+      lang === "en"
+        ? "bg-gps-green text-white dark:bg-gps-gold dark:text-gps-ink"
+        : "text-gps-ink hover:text-gps-green dark:text-neutral-200 dark:hover:text-gps-gold"
+    }`}
+  >
+    EN
+  </a>
+</div>

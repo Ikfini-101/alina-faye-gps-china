@@ -1,10 +1,13 @@
 ---
 import BrandLogo from "@components/BrandLogo.astro";
-import { BRAND, NAVIGATION, buildWhatsAppUrl } from "@/config/gps";
+import { BRAND, getLocalizedContent, type Locale } from "@/config/gps";
 
-const footerWhatsappUrl = buildWhatsAppUrl(
-  "Bonjour GPS, je vous contacte depuis votre site web.",
-);
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "fr" } = Astro.props;
+const t = getLocalizedContent(lang);
 ---
 
 <footer class="glass-footer mt-auto w-full">
@@ -15,17 +18,17 @@ const footerWhatsappUrl = buildWhatsAppUrl(
       <div class="space-y-3">
         <BrandLogo />
         <p class="max-w-xs text-sm leading-relaxed text-neutral-700 dark:text-neutral-200">
-          {BRAND.slogan}
+          {t.brand.slogan}
         </p>
         <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
-          {BRAND.locations.china}
+          {t.brand.locations.china}
           <br />
-          {BRAND.locations.senegal}
+          {t.brand.locations.senegal}
         </p>
       </div>
 
       {
-        NAVIGATION.footerLinks.map((section) => (
+        t.navigation.footerLinks.map((section) => (
           <div>
             <h3 class="font-heading text-sm font-bold text-gps-green dark:text-gps-gold">
               {section.section}
@@ -48,11 +51,11 @@ const footerWhatsappUrl = buildWhatsAppUrl(
 
       <div class="space-y-3">
         <h3 class="font-heading text-sm font-bold text-gps-green dark:text-gps-gold">
-          Contact direct
+          {t.brand.ui.contactDirectTitle}
         </h3>
         <div class="flex flex-col gap-2.5 text-sm">
           <a
-            href={footerWhatsappUrl}
+            href={t.brand.footerWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gps-green px-4 py-2 font-semibold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold dark:bg-gps-gold dark:text-gps-ink dark:hover:brightness-95"
@@ -75,14 +78,14 @@ const footerWhatsappUrl = buildWhatsAppUrl(
       class="mt-10 flex flex-col gap-2 border-t border-neutral-200/80 pt-6 text-xs text-neutral-600 dark:border-white/15 dark:text-neutral-300 sm:flex-row sm:items-center sm:justify-between"
     >
       <p>
-        © <span id="current-year"></span> {BRAND.name}. Tous droits réservés.
+        © <span id="current-year"></span> {t.brand.name}. {t.brand.ui.rightsReserved}
       </p>
       <p>
         <a
-          href="/mentions-legales"
+          href={t.routes.legal}
           class="inline-flex min-h-[32px] items-center underline-offset-2 hover:text-gps-green hover:underline dark:hover:text-gps-gold"
         >
-          Mentions légales et confidentialité
+          {t.brand.ui.legalLinkLabel}
         </a>
       </p>
     </div>

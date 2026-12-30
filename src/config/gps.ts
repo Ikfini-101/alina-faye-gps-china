@@ -783,3 +783,926 @@ export const LEGAL_CONTENT = {
     },
   ],
 };
+
+/* ============================================================================
+ * V1.1 — INTERNATIONALISATION FR / EN (ROUTE_PAIRS & getLocalizedContent)
+ * Le numéro WhatsApp reste défini exclusivement en haut de ce fichier.
+ * ============================================================================ */
+
+export type Locale = "fr" | "en";
+
+export const ROUTE_PAIRS: ReadonlyArray<{ fr: string; en: string }> = [
+  { fr: "/", en: "/en/" },
+  { fr: "/services", en: "/en/services" },
+  { fr: "/produits", en: "/en/products" },
+  { fr: "/tiktok", en: "/en/tiktok" },
+  { fr: "/a-propos", en: "/en/about" },
+  { fr: "/contact", en: "/en/contact" },
+  { fr: "/mentions-legales", en: "/en/legal" },
+];
+
+function normalizeRoute(pathname: string): string {
+  const clean = pathname.split("?")[0].split("#")[0];
+  if (clean === "" || clean === "/") return "/";
+  const trimmed = clean.replace(/\/+$/, "");
+  return trimmed === "/en" ? "/en/" : trimmed;
+}
+
+export function getAlternateUrl(pathname: string, targetLang: Locale): string {
+  const current = normalizeRoute(pathname);
+  const match = ROUTE_PAIRS.find(
+    (pair) =>
+      normalizeRoute(pair.fr) === current ||
+      normalizeRoute(pair.en) === current,
+  );
+  if (match) {
+    return match[targetLang];
+  }
+  return targetLang === "en" ? "/en/" : "/";
+}
+
+export function buildLocalizedInquiryMessage(
+  subject: string,
+  lang: Locale,
+): string {
+  return lang === "en"
+    ? `Hello GPS, I am interested in: ${subject}. My country: … My project: …`
+    : buildInquiryMessage(subject);
+}
+
+const EN_PHOTO_LABELS: Record<string, string> = {
+  "SUV Haval (gris)": "Haval SUV (gray)",
+  "SUV Haval (arrière)": "Haval SUV (rear)",
+  "SUV Haval (face)": "Haval SUV (front)",
+  "SUV Jetour (noir)": "Jetour SUV (black)",
+  "SUV Jetour (profil)": "Jetour SUV (side)",
+  "SUV Jetour (face)": "Jetour SUV (front)",
+  "SUV Changan (gris)": "Changan SUV (gray)",
+  "SUV Changan (face)": "Changan SUV (front)",
+  "SUV Changan (arrière)": "Changan SUV (rear)",
+  "SUV Avatr (profil)": "Avatr SUV (side)",
+  "SUV Avatr (arrière)": "Avatr SUV (rear)",
+  "SUV Avatr (face)": "Avatr SUV (front)",
+  "SUV Chery (bleu)": "Chery SUV (blue)",
+  "SUV Chery (3/4 avant)": "Chery SUV (front 3/4)",
+  "SUV Landwind (vert)": "Landwind SUV (green)",
+  "SUV Landwind (face)": "Landwind SUV (front)",
+  "SUV Landwind (3/4 droit)": "Landwind SUV (right 3/4)",
+  "SUV Peugeot (brun)": "Peugeot SUV (brown)",
+  "SUV Peugeot (3/4 avant)": "Peugeot SUV (front 3/4)",
+  "SUV Peugeot (arrière)": "Peugeot SUV (rear)",
+  "SUV 4x4 (bleu)": "4x4 SUV (blue)",
+  "SUV 4x4 (arrière)": "4x4 SUV (rear)",
+  "SUV 4x4 (face)": "4x4 SUV (front)",
+  "Quad (rouge)": "Quad (red)",
+  "Quad (bleu)": "Quad (blue)",
+  "Quad (orange)": "Quad (orange)",
+  "Laminoir à pâte": "Dough sheeter",
+  "Façonneuses": "Dough moulders",
+  "Four rotatif": "Rotary rack oven",
+  "Fours à étages": "Deck ovens",
+  "Remorque food-truck": "Food truck trailer",
+  "Food-truck (attelage)": "Food truck trailer (hitch)",
+  "Ligne de production en usine": "Factory production line",
+  "Gobelet café (brun)": "Coffee cup (brown)",
+  "Gobelet café (bleu nuit)": "Coffee cup (navy blue)",
+  "Gobelet motifs café/thé": "Coffee & tea patterned cup",
+  "Gobelet espresso": "Espresso cup",
+};
+
+const EN_PHOTO_ALTS: Record<string, string> = {
+  "SUV gris Haval vu de trois quarts avant": "Gray Haval SUV front three-quarter view",
+  "SUV gris Haval vu de trois quarts arrière": "Gray Haval SUV rear three-quarter view",
+  "SUV gris Haval vu de face": "Gray Haval SUV front view",
+  "SUV noir Jetour vu de trois quarts avant, plaque masquée": "Black Jetour SUV front three-quarter view, license plate masked",
+  "SUV noir Jetour vu de profil": "Black Jetour SUV side profile",
+  "SUV noir Jetour vu de face, plaque masquée": "Black Jetour SUV front view, license plate masked",
+  "SUV gris Changan vu de trois quarts avant": "Gray Changan SUV front three-quarter view",
+  "SUV gris Changan vu de face": "Gray Changan SUV front view",
+  "SUV gris Changan vu de trois quarts arrière": "Gray Changan SUV rear three-quarter view",
+  "SUV blanc Avatr vu de profil": "White Avatr SUV side profile",
+  "SUV blanc Avatr vu de trois quarts arrière, plaque masquée": "White Avatr SUV rear three-quarter view, license plate masked",
+  "SUV blanc Avatr vu de face, plaque masquée": "White Avatr SUV front view, license plate masked",
+  "SUV bleu clair Chery vu de face": "Light blue Chery SUV front view",
+  "SUV bleu clair Chery vu de trois quarts avant": "Light blue Chery SUV front three-quarter view",
+  "SUV vert Landwind vu de trois quarts avant": "Green Landwind SUV front three-quarter view",
+  "SUV vert Landwind vu de face": "Green Landwind SUV front view",
+  "SUV vert Landwind vu de trois quarts avant droit": "Green Landwind SUV right front three-quarter view",
+  "SUV brun Peugeot vu de face, plaque masquée": "Brown Peugeot SUV front view, license plate masked",
+  "SUV brun Peugeot vu de trois quarts avant, plaque masquée": "Brown Peugeot SUV front three-quarter view, license plate masked",
+  "SUV brun Peugeot vu de trois quarts arrière, plaque masquée": "Brown Peugeot SUV rear three-quarter view, license plate masked",
+  "SUV 4x4 bleu vu de trois quarts avant, plaque masquée": "Blue 4x4 SUV front three-quarter view, license plate masked",
+  "SUV 4x4 bleu vu de trois quarts arrière, plaque masquée": "Blue 4x4 SUV rear three-quarter view, license plate masked",
+  "SUV 4x4 bleu vu de face, plaque masquée": "Blue 4x4 SUV front view, license plate masked",
+  "Quad tout-terrain rouge vu de profil": "Red off-road quad side view",
+  "Quad tout-terrain bleu vu de trois quarts avant": "Blue off-road quad front three-quarter view",
+  "Quad tout-terrain orange vu de trois quarts avant": "Orange off-road quad front three-quarter view",
+  "Laminoir à pâte en acier inoxydable": "Stainless steel dough sheeter",
+  "Deux machines de façonnage pour boulangerie": "Two bakery dough moulder machines",
+  "Four rotatif industriel avec chariot à baguettes": "Industrial rotary rack oven with baguette trolley",
+  "Gamme de fours à étages en inox pour boulangerie": "Range of stainless steel bakery deck ovens",
+  "Remorque food-truck noire ouverte côté comptoir": "Black food truck trailer with service counter open",
+  "Remorque food-truck noire vue côté attelage": "Black food truck trailer hitch side view",
+  "Machine industrielle de production en atelier en Chine": "Industrial production machine inside a factory in China",
+  "Plan d'impression pour gobelet café marron": "Print template for brown coffee cup",
+  "Plan d'impression pour gobelet café bleu nuit": "Print template for navy blue coffee cup",
+  "Plan d'impression pour gobelet motifs café et thé": "Print template for coffee and tea patterned cup",
+  "Plan d'impression pour gobelet espresso bleu et blanc": "Print template for blue and white espresso cup",
+};
+
+const EN_SERVICE_FAMILIES: ServiceFamily[] = [
+  {
+    id: "conseil-achat",
+    title: "Advisory & purchasing",
+    summary:
+      "A clear plan before you invest, with purchases handled remotely on your behalf.",
+    icon: "compass",
+    services: [
+      {
+        id: "accompagnement-importation",
+        title: "Import guidance and advisory",
+        description:
+          "We clarify your needs, milestones, and key checks before you place an order. You move forward with a clear plan tailored to your project.",
+        whatsappSubject: "Import guidance and advisory",
+      },
+      {
+        id: "achat-en-ligne-distance",
+        title: "Remote purchasing from China",
+        description:
+          "You do not need to travel to order from Chinese suppliers. We manage supplier coordination and purchase follow-up on your behalf.",
+        whatsappSubject: "Remote purchasing from China",
+      },
+    ],
+  },
+  {
+    id: "voyage-affaires",
+    title: "Business trips",
+    summary:
+      "On-the-ground bilingual support during your stay in Guangzhou.",
+    icon: "briefcase",
+    services: [
+      {
+        id: "accompagnement-marches-fournisseurs",
+        title: "Market visits and supplier meetings",
+        description:
+          "We guide you through Guangzhou markets to target the right contacts. You meet suppliers matched to your business without losing time.",
+        whatsappSubject: "Guangzhou market visits and supplier meetings",
+      },
+      {
+        id: "negociation",
+        title: "Negotiation",
+        description:
+          "We support your discussions to protect your purchasing terms. You negotiate calmly with suppliers on site.",
+        whatsappSubject: "Negotiation assistance in China",
+      },
+    ],
+  },
+  {
+    id: "securite",
+    title: "Security",
+    summary:
+      "Hands-on checks before sending funds and before your goods depart.",
+    icon: "shield",
+    services: [
+      {
+        id: "verification-fournisseur",
+        title: "On-site supplier verification",
+        description:
+          "We verify the supplier's real existence and activity in Guangzhou before any commitment. You lower the risk of dealing with an unreliable party.",
+        whatsappSubject: "On-site supplier verification",
+      },
+      {
+        id: "controle-qualite",
+        title: "Pre-shipment quality inspection",
+        description:
+          "We inspect your goods before container loading or air dispatch. You confirm order conformity before shipping.",
+        whatsappSubject: "Pre-shipment quality inspection",
+      },
+      {
+        id: "paiement-securise",
+        title: "Secure payment",
+        description:
+          "We coordinate payments to verified suppliers through a transparent process. You track every step with your GPS contact.",
+        whatsappSubject: "Secure supplier payment",
+      },
+      {
+        id: "securisation-transactions",
+        title: "Transaction safeguarding",
+        description:
+          "We cross-check quotes, contact details, and terms prior to confirmation. Every transaction is followed end-to-end between China and your destination.",
+        whatsappSubject: "Transaction safeguarding",
+      },
+    ],
+  },
+  {
+    id: "logistique",
+    title: "Logistics",
+    summary:
+      "From pickup in China to collection at our Dakar reception desk.",
+    icon: "ship",
+    services: [
+      {
+        id: "booking-chargement-conteneur",
+        title: "Container booking and loading",
+        description:
+          "We book sea freight space and supervise the loading of your goods. Your cargo is carefully prepared before leaving port.",
+        whatsappSubject: "Container booking and loading",
+      },
+      {
+        id: "fret-aerien",
+        title: "Air freight",
+        description:
+          "For urgent or lighter shipments, we arrange air transport and follow up through arrival at destination.",
+        whatsappSubject: "Air freight from China",
+      },
+      {
+        id: "expedition",
+        title: "Shipping",
+        description:
+          "We coordinate transport of your parcels and equipment from Guangzhou. You stay updated on progress until arrival.",
+        whatsappSubject: "Shipping from China",
+      },
+      {
+        id: "reception-retrait-dakar",
+        title: "Reception and pickup in Dakar",
+        description:
+          "Your goods are received at our Dakar desk for organized collection. For other destinations in Africa, Europe, or elsewhere, reach out to us.",
+        whatsappSubject: "Reception and pickup in Dakar",
+      },
+    ],
+  },
+];
+
+const EN_CATEGORY_TEXT: Record<
+  string,
+  { title: string; description: string; whatsappSubject: string }
+> = {
+  vehicules: {
+    title: "Vehicles",
+    description: "Examples of SUVs, 4x4s, and quads we can source from China.",
+    whatsappSubject: "Vehicle sourcing (SUVs, 4x4s, quads)",
+  },
+  "boulangerie-restauration": {
+    title: "Bakery & catering",
+    description:
+      "Examples of ovens, dough moulders, a dough sheeter, and a food truck trailer to equip your business.",
+    whatsappSubject: "Bakery and catering equipment",
+  },
+  "machines-industrielles-agricoles": {
+    title: "Industrial & agricultural machines",
+    description:
+      "Examples of production, processing, and agricultural equipment sourced on request.",
+    whatsappSubject: "Industrial and agricultural machinery",
+  },
+  "emballage-personnalise": {
+    title: "Custom packaging",
+    description:
+      "Examples of printed cups customizable to match your brand identity.",
+    whatsappSubject: "Custom packaging (printed cups)",
+  },
+  "materiaux-construction": {
+    title: "Construction materials",
+    description:
+      "Examples of tiles, sanitary ware, doors, and aluminum profiles based on your specifications.",
+    whatsappSubject: "Construction materials",
+  },
+  "mode-homme": {
+    title: "Menswear",
+    description:
+      "Examples of men's suits and garments sourced from verified suppliers.",
+    whatsappSubject: "Menswear (suits, garments)",
+  },
+};
+
+export function getLocalizedContent(lang: Locale) {
+  const isEn = lang === "en";
+  const prefix = isEn ? "/en" : "";
+  const routes = {
+    home: isEn ? "/en/" : "/",
+    services: `${prefix}/services`,
+    products: isEn ? "/en/products" : "/produits",
+    tiktok: `${prefix}/tiktok`,
+    about: isEn ? "/en/about" : "/a-propos",
+    contact: `${prefix}/contact`,
+    legal: isEn ? "/en/legal" : "/mentions-legales",
+  };
+
+  const serviceFamilies = isEn ? EN_SERVICE_FAMILIES : SERVICE_FAMILIES;
+
+  const productCategories: ProductCategory[] = PRODUCT_CATEGORIES.map(
+    (category) => {
+      if (!isEn) return category;
+      const enText = EN_CATEGORY_TEXT[category.id];
+      return {
+        ...category,
+        title: enText?.title || category.title,
+        description: enText?.description || category.description,
+        whatsappSubject: enText?.whatsappSubject || category.whatsappSubject,
+        photos: category.photos.map((photo) => ({
+          ...photo,
+          label: photo.label
+            ? EN_PHOTO_LABELS[photo.label] || photo.label
+            : undefined,
+          alt: EN_PHOTO_ALTS[photo.alt] || photo.alt,
+        })),
+      };
+    },
+  );
+
+  const whyGps = isEn
+    ? [
+        {
+          heading: "Chinese market experience",
+          content:
+            "Hands-on knowledge of local markets, manufacturers, and business practices in China.",
+          svg: "groups",
+        },
+        {
+          heading: "Supplier experience",
+          content:
+            "Selection, on-site verification, and direct negotiation with factories and wholesalers.",
+          svg: "verified",
+        },
+        {
+          heading: "Presence in Guangzhou",
+          content:
+            "Local on-the-ground presence to inspect your orders and supervise loadings.",
+          svg: "books",
+        },
+        {
+          heading: "Trust and security",
+          content:
+            "Clear guidance at every stage, from ordering through pickup in Dakar.",
+          svg: "frame",
+        },
+      ]
+    : HOME_CONTENT.whyGps;
+
+  const faq = isEn
+    ? {
+        subTitle:
+          "Key answers before you start your sourcing project in China.",
+        faqs: [
+          {
+            question: "How do I know if my supplier is real?",
+            answer: "We verify them on site before you send payment.",
+          },
+          {
+            question: "Do I need to travel to China?",
+            answer:
+              "No, we buy remotely on your behalf. If you visit, we accompany you.",
+          },
+          {
+            question: "How are my goods shipped?",
+            answer:
+              "By sea container or air freight, with tracking through arrival.",
+          },
+          {
+            question: "Where do I collect my goods?",
+            answer:
+              "At our Dakar reception desk. For other countries, contact us.",
+          },
+          {
+            question: "How much does it cost, and how long does it take?",
+            answer: "It depends on the product and shipping method: ask for a quote.",
+          },
+        ],
+      }
+    : FAQ_ITEMS;
+
+  return {
+    lang,
+    routes,
+    brand: {
+      name: BRAND.name,
+      shortName: BRAND.shortName,
+      slogan: isEn
+        ? "You buy, we secure, we ship."
+        : BRAND.slogan,
+      finalTagline: isEn
+        ? "The right direction for your projects."
+        : BRAND.finalTagline,
+      locations: {
+        china: isEn ? "Guangzhou, China" : BRAND.locations.china,
+        senegal: isEn
+          ? resolveOptional(PENDING_FIELDS.dakarAddress) ||
+            "Dakar, address shared on WhatsApp"
+          : BRAND.locations.senegal,
+        senegalTitle: isEn ? "Dakar, Senegal" : "Dakar, Sénégal",
+      },
+      headerWhatsappUrl: buildWhatsAppUrl(
+        isEn
+          ? "Hello GPS, I would like to discuss a sourcing project in China."
+          : "Bonjour GPS, je souhaite échanger sur un projet d'achat en Chine.",
+      ),
+      footerWhatsappUrl: buildWhatsAppUrl(
+        isEn
+          ? "Hello GPS, I am contacting you from your website."
+          : "Bonjour GPS, je vous contacte depuis votre site web.",
+      ),
+      ui: {
+        navAriaLabel: isEn ? "Main navigation" : "Navigation principale",
+        openMenuLabel: isEn
+          ? "Open navigation menu"
+          : "Ouvrir le menu de navigation",
+        closeMenuLabel: isEn
+          ? "Close navigation menu"
+          : "Fermer le menu de navigation",
+        themeToDark: isEn ? "Switch to dark mode" : "Activer le mode sombre",
+        themeToLight: isEn ? "Switch to light mode" : "Activer le mode clair",
+        homeAriaSuffix: isEn ? "Home" : "Accueil",
+        contactDirectTitle: isEn ? "Direct contact" : "Contact direct",
+        rightsReserved: isEn
+          ? "All rights reserved."
+          : "Tous droits réservés.",
+        legalLinkLabel: isEn
+          ? "Legal notice & privacy"
+          : "Mentions légales et confidentialité",
+        whatsappCta: isEn
+          ? "Talk to GPS on WhatsApp"
+          : "Parler à GPS sur WhatsApp",
+      },
+    },
+    meta: isEn
+      ? {
+          home: {
+            title: `${BRAND.name} — Buy from China without risking your money`,
+            description:
+              "Based in Guangzhou with a reception desk in Dakar, Global Partner Services verifies suppliers in China, secures your payments, and ships your goods.",
+          },
+          services: {
+            title: `Our services | ${BRAND.name}`,
+            description:
+              "Import advisory, remote purchasing, Guangzhou business trips, supplier verification, quality inspection, secure payment, and shipping to Dakar.",
+          },
+          products: {
+            title: `Product examples | ${BRAND.name}`,
+            description:
+              "Examples of product categories Global Partner Services can source from China: vehicles, bakery and catering, industrial machinery, and custom packaging.",
+          },
+          tiktok: {
+            title: `TikTok gallery | ${BRAND.name}`,
+            description: `Follow Global Partner Services field updates on TikTok (${TIKTOK_HANDLE}).`,
+          },
+          about: {
+            title: `About | ${BRAND.name}`,
+            description:
+              "Meet Alina Faye, the mission of Global Partner Services, and our presence in Guangzhou and Dakar.",
+          },
+          contact: {
+            title: `Contact | ${BRAND.name}`,
+            description: `Message Global Partner Services directly on WhatsApp (${WHATSAPP_DISPLAY}) for a quote tailored to your project.`,
+          },
+          legal: {
+            title: `Legal notice & privacy | ${BRAND.name}`,
+            description:
+              "Legal publisher details, WhatsApp form usage, and TikTok embedded player loading on the Global Partner Services website.",
+          },
+        }
+      : {
+          home: PAGES_META.home,
+          services: PAGES_META.services,
+          products: PAGES_META.produits,
+          tiktok: PAGES_META.tiktok,
+          about: PAGES_META.aPropos,
+          contact: PAGES_META.contact,
+          legal: PAGES_META.mentionsLegales,
+        },
+    navigation: isEn
+      ? {
+          navBarLinks: [
+            { name: "Home", url: routes.home },
+            { name: "Services", url: routes.services },
+            { name: "Products", url: routes.products },
+            { name: "TikTok", url: routes.tiktok },
+            { name: "About", url: routes.about },
+            { name: "Contact", url: routes.contact },
+          ],
+          footerLinks: [
+            {
+              section: "Navigation",
+              links: [
+                { name: "Home", url: routes.home },
+                { name: "Services", url: routes.services },
+                { name: "Products", url: routes.products },
+                { name: "TikTok gallery", url: routes.tiktok },
+              ],
+            },
+            {
+              section: "Information",
+              links: [
+                { name: "About", url: routes.about },
+                { name: "Contact", url: routes.contact },
+                { name: "Legal notice", url: routes.legal },
+              ],
+            },
+          ],
+        }
+      : {
+          navBarLinks: NAVIGATION.navBarLinks,
+          footerLinks: NAVIGATION.footerLinks,
+        },
+    home: {
+      originPage: isEn ? "Home" : "Accueil",
+      hero: isEn
+        ? {
+            title: "Buy from China without risking your money.",
+            subTitle:
+              "Based in Guangzhou, we verify your suppliers, secure your payments, and ship your goods.",
+            primaryBtn: "Talk to GPS on WhatsApp",
+            secondaryBtn: "View our services",
+            image: HOME_CONTENT.hero.image,
+            imageAlt: "Alina Faye, Director of Global Partner Services",
+          }
+        : HOME_CONTENT.hero,
+      heroWhatsappUrl: buildWhatsAppUrl(
+        isEn
+          ? "Hello GPS, I am contacting you from the Home page. My country: … My project: …"
+          : "Bonjour GPS, je vous contacte depuis la page Accueil. Mon pays : … Mon projet : …",
+      ),
+      fearsSrTitle: isEn
+        ? "Your questions before buying from China"
+        : "Vos questions avant d'acheter en Chine",
+      fears: isEn
+        ? [
+            {
+              question: "Worried about losing your money?",
+              answer:
+                "We coordinate your payments and track each step before releasing your orders.",
+              linkLabel: "Explore security",
+              linkUrl: `${routes.services}#securite`,
+            },
+            {
+              question: "Is your supplier really genuine?",
+              answer:
+                "We visit suppliers on site in Guangzhou to verify their existence and product quality.",
+              linkLabel: "Supplier verification",
+              linkUrl: `${routes.services}#securite`,
+            },
+            {
+              question: "Not sure where to start?",
+              answer:
+                "We guide you step by step, whether you order remotely or plan a business trip.",
+              linkLabel: "Advisory & purchasing",
+              linkUrl: `${routes.services}#conseil-achat`,
+            },
+          ]
+        : HOME_CONTENT.fears,
+      stepsSubTitle: isEn
+        ? "A clear three-step journey, supervised from Guangzhou to Dakar."
+        : "Un parcours simple en trois temps, suivi depuis Guangzhou jusqu'à Dakar.",
+      steps: isEn
+        ? [
+            {
+              number: "01",
+              title: "You buy",
+              description:
+                "Share your needs or choose your products, remotely or during a business trip to Guangzhou.",
+            },
+            {
+              number: "02",
+              title: "We secure",
+              description:
+                "We verify the supplier on site, inspect quality, and safeguard your transaction.",
+            },
+            {
+              number: "03",
+              title: "We ship",
+              description:
+                "We organize container or air freight to our reception desk in Dakar.",
+            },
+          ]
+        : HOME_CONTENT.steps,
+      servicesHeading: isEn
+        ? "Our four service families"
+        : "Nos quatre familles de services",
+      servicesSubTitle: isEn
+        ? "From first advice before ordering to collection in Dakar, we cover every step."
+        : "Du premier conseil avant commande jusqu'au retrait à Dakar, nous couvrons chaque étape.",
+      servicesBtn: isEn ? "View all 12 services" : "Voir les 12 services",
+      familyDetailsPrefix: isEn ? "Explore" : "Détails de",
+      productsHeading: isEn ? "Product examples" : "Exemples de produits",
+      productsSubTitle: isEn
+        ? "A selection of categories Global Partner Services can source for you on request."
+        : "Quelques catégories que Global Partner Services peut sourcer pour vous sur demande.",
+      productsBtn: isEn ? "View all categories" : "Voir toutes les catégories",
+      productsTabAria: isEn
+        ? "Product example categories"
+        : "Catégories d'exemples de produits",
+      quoteBtn: isEn ? "Request a quote" : "Demander un devis",
+      shortQuoteBtn: isEn ? "Quote" : "Devis",
+      whyTitle: isEn ? "Why GPS" : "Pourquoi GPS",
+      whySubTitle: isEn
+        ? "A clear method and direct presence between China and Senegal."
+        : "Une méthode claire et une présence directe entre la Chine et le Sénégal.",
+      whyGps,
+      tiktokHeading: isEn
+        ? "Follow our visits and shipments on video"
+        : "Suivez nos visites et expéditions en vidéo",
+      tiktokSubTitle: isEn
+        ? "See our latest posts directly from our official account."
+        : TIKTOK_CONFIG.subTitle,
+      tiktokGalleryBtn: isEn ? "Open TikTok gallery" : "Voir la galerie TikTok",
+      tiktokExternalBtn: isEn ? "Open TikTok" : "Ouvrir TikTok",
+      ceoRole: isEn
+        ? "Director — Global Partner Services"
+        : ABOUT_CONTENT.role,
+      ceoMission: isEn
+        ? "Alina Faye leads Global Partner Services (GPS), a company based in Guangzhou with a reception desk in Dakar. Our mission is to help clients across Africa, Europe, and beyond buy from China with a trusted local partner on the ground."
+        : ABOUT_CONTENT.missionText,
+      ceoLinkLabel: isEn
+        ? "Learn more on About"
+        : "En savoir plus dans À propos",
+      ceoAlt: isEn
+        ? "Portrait of Alina Faye, Director of Global Partner Services"
+        : ABOUT_CONTENT.portraitMainAlt,
+      faqTitle: isEn ? "Frequently asked<br />questions" : "Questions<br />fréquentes",
+      faq,
+      finalSecondaryLabel: isEn ? "Contact form" : "Formulaire de contact",
+      serviceFamilies,
+      productCategories,
+    },
+    services: {
+      originPage: isEn ? "Services" : "Services",
+      heroTitle: isEn
+        ? "Our purchasing, security, and shipping services"
+        : "Nos services d'achat, de sécurisation et d'expédition",
+      heroSubTitle: isEn
+        ? "You buy, we secure, we ship. Every service includes direct WhatsApp contact to adapt support to your project."
+        : `${BRAND.slogan} Chaque service dispose d'un contact direct sur WhatsApp pour adapter l'accompagnement à votre projet.`,
+      navAriaLabel: isEn ? "Service families" : "Familles de services",
+      serviceCta: isEn
+        ? "Request this service on WhatsApp"
+        : "Demander ce service sur WhatsApp",
+      families: serviceFamilies,
+      finalSubTitle: isEn
+        ? "Describe your need and get a direct reply on WhatsApp."
+        : "Décrivez votre besoin et recevez une réponse directe sur WhatsApp.",
+      finalSecondaryLabel: isEn
+        ? "View product examples"
+        : "Voir des exemples de produits",
+    },
+    products: {
+      originPage: isEn ? "Products" : "Produits",
+      heroTitle: isEn
+        ? "Product examples GPS can source"
+        : "Exemples de produits que GPS peut sourcer",
+      heroSubTitle: isEn
+        ? "These visuals illustrate product categories we source on request from verified suppliers in China. Every inquiry receives a custom search and quote on WhatsApp."
+        : "Ces visuels illustrent des familles de produits que nous sourçons sur demande auprès de fournisseurs vérifiés en Chine. Chaque projet fait l'objet d'une recherche et d'un devis personnalisé sur WhatsApp.",
+      navAriaLabel: isEn ? "Product categories" : "Catégories de produits",
+      quoteBtn: isEn ? "Request a quote" : "Demander un devis",
+      viewsSuffix: isEn ? "views" : "vues",
+      customSourcingTitle: isEn
+        ? "Sourcing to specification"
+        : "Sourcing sur cahier des charges",
+      customSourcingText: isEn
+        ? "Share your reference models, dimensions, or photos on WhatsApp: we search verified suppliers and send you tailored proposals."
+        : "Partagez vos modèles de référence, dimensions ou photos sur WhatsApp : nous recherchons des fournisseurs vérifiés et vous envoyons des propositions adaptées.",
+      otherTitle: isEn
+        ? "Looking for another product?"
+        : "Vous cherchez un autre produit ?",
+      otherText: isEn
+        ? "Send us a photo, technical sheet, or simply the name of the item you need. We check feasibility with suppliers in Guangzhou."
+        : "Envoyez-nous la photo, la fiche technique ou simplement le nom de l'article recherché. Nous vérifions la faisabilité auprès des fournisseurs à Guangzhou.",
+      otherWhatsappSubject: isEn
+        ? "Sourcing a specific product (Products page)"
+        : "Sourcing d'un produit spécifique (page Produits)",
+      finalSubTitle: isEn
+        ? "Tell us which product you need and your delivery country for a quote."
+        : "Indiquez le produit recherché et votre pays de livraison pour recevoir un devis.",
+      finalSecondaryLabel: isEn ? "View our services" : "Voir nos services",
+      categories: productCategories,
+    },
+    tiktok: {
+      originPage: isEn ? "TikTok" : "TikTok",
+      heading: isEn ? "TikTok gallery" : "Galerie TikTok",
+      subTitle: isEn
+        ? "Watch our latest posts directly from our official account. Official handle:"
+        : `${TIKTOK_CONFIG.subTitle} Compte officiel :`,
+      followBtn: isEn ? "Follow GPS on TikTok" : TIKTOK_CONFIG.followBtn,
+      embedAria: isEn
+        ? "Official TikTok embed for Global Partner Services"
+        : "Lecteur officiel TikTok de Global Partner Services",
+      loadingTitle: isEn
+        ? "Loading recent TikTok videos…"
+        : "Chargement des vidéos récentes TikTok…",
+      loadingSub: isEn
+        ? "If the player takes too long to load, a direct link to our profile will appear automatically."
+        : "Si le lecteur tarde à s'afficher, un accès direct vers le profil apparaîtra automatiquement.",
+      fallbackTitle: isEn
+        ? "Watch all our videos on TikTok"
+        : TIKTOK_CONFIG.fallbackTitle,
+      fallbackText: isEn
+        ? "The embedded player cannot be displayed right now (restricted network or temporary block). Open our official profile directly to watch recent videos."
+        : TIKTOK_CONFIG.fallbackText,
+      fallbackImageAlt: isEn
+        ? "Alina Faye — Global Partner Services on TikTok"
+        : TIKTOK_CONFIG.fallbackImageAlt,
+      privacyNote: isEn
+        ? "Displaying the embedded player loads external resources from TikTok."
+        : TIKTOK_CONFIG.privacyNote,
+      learnMore: isEn ? "Learn more" : "En savoir plus",
+      finalSubTitle: isEn
+        ? "Interested in something from a video? Message us on WhatsApp."
+        : "Une vidéo vous intéresse ? Écrivez-nous sur WhatsApp pour en discuter.",
+      finalSecondaryLabel: isEn
+        ? "View product examples"
+        : "Voir nos exemples de produits",
+    },
+    about: {
+      originPage: isEn ? "About" : "À propos",
+      heading: isEn
+        ? "About Global Partner Services"
+        : "À propos de Global Partner Services",
+      role: isEn
+        ? "Director — Global Partner Services"
+        : ABOUT_CONTENT.role,
+      missionText: isEn
+        ? "Alina Faye leads Global Partner Services (GPS), a company based in Guangzhou with a reception desk in Dakar. Our mission is to help clients across Africa, Europe, and beyond buy from China with a trusted on-the-ground partner."
+        : ABOUT_CONTENT.missionText,
+      paragraphs: isEn
+        ? [
+            "Buying remotely should never rely on luck. GPS addresses three concrete concerns: avoiding losing your money, confirming your supplier is genuine, and knowing exactly where to start.",
+            "From Guangzhou, we verify suppliers, inspect merchandise, and arrange container or air freight shipping to Dakar.",
+          ]
+        : ABOUT_CONTENT.paragraphs,
+      portraitMain: ABOUT_CONTENT.portraitMain,
+      portraitMainAlt: isEn
+        ? "Portrait of Alina Faye in green attire, Director of GPS"
+        : ABOUT_CONTENT.portraitMainAlt,
+      portraitEvent: ABOUT_CONTENT.portraitEvent,
+      portraitEventAlt: isEn
+        ? "Alina Faye speaking at a public event"
+        : ABOUT_CONTENT.portraitEventAlt,
+      presenceTitle: isEn
+        ? "Present in Guangzhou and Dakar"
+        : "Une présence entre Guangzhou et Dakar",
+      chinaText: isEn
+        ? "On-site supplier verification, market accompaniment, pre-shipment quality inspection, and loading supervision."
+        : "Vérification des fournisseurs sur place, accompagnement sur les marchés, contrôle qualité avant expédition et préparation des chargements.",
+      senegalText: isEn
+        ? "Address shared on WhatsApp. Reception and organized pickup of your goods upon arrival."
+        : `${BRAND.locations.senegal}. Réception et organisation du retrait de vos marchandises à l'arrivée.`,
+      figcaption: isEn
+        ? "Alina Faye, Director of Global Partner Services."
+        : "Alina Faye, directrice de Global Partner Services.",
+      strengthsTitle: isEn ? "Our four strengths" : "Nos quatre forces",
+      strengthsSubTitle: isEn
+        ? "Practical support at every step of your purchases in China."
+        : "Un accompagnement concret à chaque étape de vos achats en Chine.",
+      strengths: whyGps,
+      finalSecondaryLabel: isEn
+        ? "Explore our services"
+        : "Découvrir nos services",
+    },
+    contact: {
+      originPage: isEn ? "Contact" : "Contact",
+      title: isEn ? "Let's discuss your project" : CONTACT_CONTENT.title,
+      subTitle: isEn
+        ? "Fill in this short form to prepare your WhatsApp message. Our team replies directly."
+        : CONTACT_CONTENT.subTitle,
+      needOptions: isEn
+        ? [
+            "Import guidance and advisory",
+            "Remote purchasing from China",
+            "On-site supplier verification",
+            "Quality inspection & secure payment",
+            "Business trip to Guangzhou",
+            "Container or air freight shipping",
+            "Product quote request",
+            "Other inquiry",
+          ]
+        : CONTACT_CONTENT.needOptions,
+      labels: isEn
+        ? {
+            name: "Name",
+            country: "Country",
+            need: "Need",
+            needPlaceholder: "Choose a topic…",
+            message: "Message",
+            namePlaceholder: "Your full name",
+            countryPlaceholder: "e.g. Senegal, Ivory Coast, France…",
+            messagePlaceholder:
+              "Describe your product, estimated quantity, or project…",
+          }
+        : {
+            name: "Nom",
+            country: "Pays",
+            need: "Besoin",
+            needPlaceholder: "Choisissez un sujet…",
+            message: "Message",
+            namePlaceholder: "Votre nom complet",
+            countryPlaceholder: "Ex. Sénégal, Côte d’Ivoire, France…",
+            messagePlaceholder:
+              "Décrivez votre produit, votre quantité estimée ou votre projet…",
+          },
+      errors: isEn
+        ? {
+            name: "Please enter your name.",
+            need: "Please select your need.",
+            message: "Please briefly describe your message.",
+          }
+        : {
+            name: "Veuillez indiquer votre nom.",
+            need: "Veuillez sélectionner votre besoin.",
+            message: "Veuillez décrire brièvement votre message.",
+          },
+      submitLabel: isEn ? "Send on WhatsApp" : CONTACT_CONTENT.submitLabel,
+      privacyNotice: isEn
+        ? "This form does not store any data on this website: it prepares your message and opens WhatsApp directly."
+        : CONTACT_CONTENT.privacyNotice,
+      fallbackTitle: isEn
+        ? "Your message is ready for WhatsApp."
+        : "Votre message est prêt pour WhatsApp.",
+      fallbackDesc: isEn
+        ? "If the window did not open automatically, use the link below."
+        : "Si la fenêtre ne s'est pas ouverte automatiquement, utilisez le lien ci-dessous.",
+      fallbackBtn: isEn
+        ? "Open WhatsApp chat"
+        : "Ouvrir la discussion WhatsApp",
+      phoneCardTitle: isEn ? "Business WhatsApp" : "WhatsApp professionnel",
+      openWhatsappBtn: isEn ? "Open WhatsApp" : "Ouvrir WhatsApp",
+      copyLabel: isEn ? "Copy number" : CONTACT_CONTENT.fallbackCopyLabel,
+      copiedLabel: isEn ? "Number copied" : CONTACT_CONTENT.fallbackCopiedLabel,
+      copiedToast: isEn
+        ? "copied to clipboard."
+        : "copié dans le presse-papiers.",
+      copyManualToast: isEn
+        ? "Please copy this number manually:"
+        : "Copiez manuellement ce numéro :",
+      fallbackHint: isEn
+        ? "If WhatsApp does not open automatically, write to us directly using the number above."
+        : CONTACT_CONTENT.fallbackHint,
+      locationsTitle: isEn ? "Our locations" : "Nos implantations",
+      sourcingOfficeLabel: isEn ? "Sourcing office" : "Bureau de sourcing",
+      receptionDeskLabel: isEn ? "Reception desk" : "Local de réception",
+      tiktokOfficialLabel: isEn ? "Official TikTok" : "TikTok officiel",
+      directWhatsappUrl: buildWhatsAppUrl(
+        isEn
+          ? "Hello GPS, I am contacting you from the Contact page. My country: … My project: …"
+          : "Bonjour GPS, je vous contacte depuis la page Contact. Mon pays : … Mon projet : …",
+      ),
+      formGreeting: isEn
+        ? "Hello GPS, I am contacting you from the Contact page."
+        : "Bonjour GPS, je vous contacte depuis la page Contact.",
+      formFields: isEn
+        ? { name: "Name", country: "Country", need: "Need", message: "Message" }
+        : { name: "Nom", country: "Pays", need: "Besoin", message: "Message" },
+    },
+    legal: {
+      originPage: isEn ? "Legal notice" : "Mentions légales",
+      title: isEn
+        ? "Legal notice & privacy"
+        : "Mentions légales et confidentialité",
+      subtitle: isEn
+        ? "Publisher details and information about how your exchanges are handled when visiting this website."
+        : "Informations relatives à l'éditeur du site et à la protection de vos échanges lors de votre visite.",
+      publisherTitle: isEn ? "Website publisher" : "Éditeur du site",
+      labels: isEn
+        ? {
+            name: "Business name",
+            director: "Managing director",
+            locations: "Locations",
+            contact: "Business contact",
+            address: "Address",
+          }
+        : {
+            name: "Nom commercial",
+            director: "Direction de la publication",
+            locations: "Implantations",
+            contact: "Contact professionnel",
+            address: "Adresse",
+          },
+      locationsValue: isEn
+        ? `Guangzhou, China · ${resolveOptional(PENDING_FIELDS.dakarAddress) || "Dakar, address shared on WhatsApp"}`
+        : LEGAL_CONTENT.publisher.locations,
+      fallbackRegNote: isEn
+        ? "Additional registration details are provided on request via our business WhatsApp contact."
+        : "Les informations complémentaires d'immatriculation sont communiquées sur simple demande via notre contact WhatsApp professionnel.",
+      waMessage: isEn
+        ? "Hello GPS, I am contacting you regarding the legal notice."
+        : "Bonjour GPS, je vous contacte au sujet des mentions légales.",
+      privacySections: isEn
+        ? [
+            {
+              title: "WhatsApp contact form",
+              body: "In this release, the contact form does not record or transmit any data to a third-party server: it simply builds a prefilled message inside WhatsApp on your device.",
+            },
+            {
+              title: "Embedded TikTok content",
+              body: `The TikTok gallery page embeds the official profile player for ${TIKTOK_HANDLE}. When you scroll near this section, your browser loads content directly from TikTok servers, subject to TikTok's privacy policy.`,
+            },
+            {
+              title: "Hosting",
+              body: "This static website is hosted on Cloudflare Pages.",
+            },
+          ]
+        : LEGAL_CONTENT.privacySections,
+      ipTitle: isEn ? "Intellectual property" : "Propriété intellectuelle",
+      ipBody: isEn
+        ? `Texts, graphics, and content displayed on this site belong to ${BRAND.name} or their respective owners. Any reproduction without prior permission is prohibited.`
+        : `Les textes, éléments graphiques et contenus présentés sur ce site sont la propriété de ${BRAND.name} ou de leurs titulaires respectifs. Toute reproduction sans autorisation préalable est interdite.`,
+    },
+  };
+}
