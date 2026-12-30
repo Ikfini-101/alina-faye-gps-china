@@ -1,7 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import { OG, SEO, SITE } from "@data/constants";
-import { getAlternateUrl, type Locale } from "@/config/gps";
+import { BASE_PATH, getAlternateUrl, withBase, type Locale } from "@/config/gps";
 import faviconSvgSrc from "@images/icon.svg";
 import faviconSrc from "@images/icon.png";
 
@@ -28,7 +28,11 @@ const ogDescription = customDescription || OG.description;
 const ogLocale = lang === "en" ? "en_US" : "fr_FR";
 const ogLocaleAlt = lang === "en" ? "fr_FR" : "en_US";
 
-const canonical = new URL(Astro.url.pathname, siteBase).href;
+const canonicalPath =
+  BASE_PATH && Astro.url.pathname === BASE_PATH
+    ? withBase("/")
+    : Astro.url.pathname;
+const canonical = new URL(canonicalPath, siteBase).href;
 const frHref = new URL(getAlternateUrl(Astro.url.pathname, "fr"), siteBase).href;
 const enHref = new URL(getAlternateUrl(Astro.url.pathname, "en"), siteBase).href;
 
@@ -88,10 +92,10 @@ const appleTouchIcon = await getImage({
 <meta name="twitter:description" content={ogDescription} />
 <meta name="twitter:image" content={socialImage} />
 
-<link rel="manifest" href="/manifest.json" />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="manifest" href={withBase("/manifest.json")} />
+<link rel="sitemap" href={withBase("/sitemap-index.xml")} />
 
-<link href="/favicon.ico" rel="icon" sizes="any" type="image/x-icon" />
+<link href={withBase("/favicon.ico")} rel="icon" sizes="any" type="image/x-icon" />
 <link href={faviconSvg.src} rel="icon" type="image/svg+xml" sizes="any" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link href={appleTouchIcon.src} rel="apple-touch-icon" />

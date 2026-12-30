@@ -1,4 +1,6 @@
 ---
+import { stripBase } from "@/config/gps";
+
 interface Props {
   url: string;
   name: string;
@@ -6,8 +8,8 @@ interface Props {
 
 const { url, name } = Astro.props;
 
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-const targetPath = url.replace(/\/$/, "") || "/";
+const currentPath = stripBase(Astro.url.pathname).replace(/\/$/, "") || "/";
+const targetPath = stripBase(url).replace(/\/$/, "") || "/";
 
 const isActive =
   currentPath === targetPath ||

@@ -2,6 +2,7 @@ import type { APIRoute, ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 import icon from "@images/icon.png";
 import maskableIcon from "@images/icon-maskable.png";
+import { withBase } from "@/config/gps";
 
 interface Favicon {
   purpose: "any" | "maskable" | "monochrome";
@@ -48,8 +49,8 @@ export const GET: APIRoute = async () => {
     name: "Global Partner Services",
     icons,
     display: "minimal-ui",
-    id: "/",
-    start_url: "/",
+    id: withBase("/"),
+    start_url: withBase("/"),
     theme_color: "#1D3D25",
     background_color: "#F7F6F2",
   };

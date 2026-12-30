@@ -64,15 +64,42 @@ export const TIKTOK_PROFILE_URL = `https://www.tiktok.com/${TIKTOK_HANDLE}`;
 export const SITE_URL =
   import.meta.env.PUBLIC_SITE_URL || "https://alina-faye-gps-china.pages.dev";
 
+const RAW_BASE = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+export const BASE_PATH = RAW_BASE === "" ? "" : RAW_BASE;
+
+/**
+ * Préfixe proprement un chemin interne avec `base` (ex. `/alina-faye-gps-china`
+ * sur GitHub Pages, ou `/` en local et sur Cloudflare Pages).
+ */
+export function withBase(path: string): string {
+  if (!path) return BASE_PATH ? `${BASE_PATH}/` : "/";
+  if (/^(https?:|mailto:|tel:|data:|#)/.test(path)) return path;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (!BASE_PATH) return normalized;
+  if (normalized === BASE_PATH || normalized.startsWith(`${BASE_PATH}/`)) {
+    return normalized;
+  }
+  return `${BASE_PATH}${normalized}`;
+}
+
+export function stripBase(pathname: string): string {
+  const clean = pathname.split("?")[0].split("#")[0];
+  if (BASE_PATH && (clean === BASE_PATH || clean.startsWith(`${BASE_PATH}/`))) {
+    const stripped = clean.slice(BASE_PATH.length);
+    return stripped || "/";
+  }
+  return clean || "/";
+}
+
 /**
  * Médias vidéo d'arrière-plan (isolés ici pour remplacement facile avant mise en ligne).
  * Note : la vidéo source fournie comporte un filigrane Getty Images.
  * À remplacer par une vidéo libre de droits ou filmée sur place à Guangzhou avant la Phase 6.
  */
 export const BACKGROUND_MEDIA = {
-  posterUrl: "/videos/guangzhou-poster.webp",
-  webmUrl: "/videos/guangzhou-bg.webm",
-  mp4Url: "/videos/guangzhou-bg.mp4",
+  posterUrl: withBase("/videos/guangzhou-poster.webp"),
+  webmUrl: withBase("/videos/guangzhou-bg.webm"),
+  mp4Url: withBase("/videos/guangzhou-bg.mp4"),
   hasWatermarkNotice: true,
 } as const;
 
@@ -156,6 +183,8 @@ export const BRAND = {
   },
 };
 
+export const FULL_SITE_URL = new URL(withBase("/"), SITE_URL).href;
+
 export const SITE = {
   title: BRAND.name,
   shortName: BRAND.shortName,
@@ -164,7 +193,7 @@ export const SITE = {
     "Basés à Guangzhou avec un local de réception à Dakar, Global Partner Services vérifie vos fournisseurs en Chine, sécurise vos paiements et expédie vos marchandises.",
   description_short:
     "Sourcing, vérification de fournisseurs, paiement sécurisé et expédition depuis la Chine vers Dakar et le monde.",
-  url: SITE_URL,
+  url: FULL_SITE_URL,
   author: BRAND.name,
   whatsappDisplay: BRAND.whatsappDisplay,
   whatsappUrl: BRAND.whatsappUrl,
@@ -181,7 +210,7 @@ export const SEO = {
     "@type": "Organization",
     name: BRAND.name,
     alternateName: BRAND.shortName,
-    url: SITE_URL,
+    url: FULL_SITE_URL,
     description: SITE.description,
     telephone: `+${WHATSAPP_E164}`,
     sameAs: [BRAND.tiktokUrl],
@@ -203,7 +232,7 @@ export const SEO = {
 export const OG = {
   locale: "fr_FR",
   type: "website",
-  url: SITE_URL,
+  url: FULL_SITE_URL,
   title: `${BRAND.name} — Achetez en Chine sans risquer votre argent`,
   description: SITE.description,
   image: ogImageSrc,
@@ -247,29 +276,29 @@ export const PAGES_META = {
 
 export const NAVIGATION = {
   navBarLinks: [
-    { name: "Accueil", url: "/" },
-    { name: "Services", url: "/services" },
-    { name: "Produits", url: "/produits" },
-    { name: "TikTok", url: "/tiktok" },
-    { name: "À propos", url: "/a-propos" },
-    { name: "Contact", url: "/contact" },
+    { name: "Accueil", url: withBase("/") },
+    { name: "Services", url: withBase("/services") },
+    { name: "Produits", url: withBase("/produits") },
+    { name: "TikTok", url: withBase("/tiktok") },
+    { name: "À propos", url: withBase("/a-propos") },
+    { name: "Contact", url: withBase("/contact") },
   ],
   footerLinks: [
     {
       section: "Navigation",
       links: [
-        { name: "Accueil", url: "/" },
-        { name: "Services", url: "/services" },
-        { name: "Produits", url: "/produits" },
-        { name: "Galerie TikTok", url: "/tiktok" },
+        { name: "Accueil", url: withBase("/") },
+        { name: "Services", url: withBase("/services") },
+        { name: "Produits", url: withBase("/produits") },
+        { name: "Galerie TikTok", url: withBase("/tiktok") },
       ],
     },
     {
       section: "Informations",
       links: [
-        { name: "À propos", url: "/a-propos" },
-        { name: "Contact", url: "/contact" },
-        { name: "Mentions légales", url: "/mentions-legales" },
+        { name: "À propos", url: withBase("/a-propos") },
+        { name: "Contact", url: withBase("/contact") },
+        { name: "Mentions légales", url: withBase("/mentions-legales") },
       ],
     },
   ],
@@ -604,21 +633,21 @@ export const HOME_CONTENT = {
       answer:
         "Nous encadrons vos paiements et suivons chaque étape avant de libérer vos commandes.",
       linkLabel: "Découvrir la sécurité",
-      linkUrl: "/services#securite",
+      linkUrl: withBase("/services#securite"),
     },
     {
       question: "Votre fournisseur est-il réel ?",
       answer:
         "Nous nous déplaçons sur place à Guangzhou pour vérifier son existence et la qualité de ses produits.",
       linkLabel: "Vérification fournisseur",
-      linkUrl: "/services#securite",
+      linkUrl: withBase("/services#securite"),
     },
     {
       question: "Par où commencer ?",
       answer:
         "Nous vous guidons étape par étape, que vous achetiez à distance ou prépariez un voyage d'affaires.",
       linkLabel: "Conseil et achat",
-      linkUrl: "/services#conseil-achat",
+      linkUrl: withBase("/services#conseil-achat"),
     },
   ],
   steps: [
@@ -802,7 +831,7 @@ export const ROUTE_PAIRS: ReadonlyArray<{ fr: string; en: string }> = [
 ];
 
 function normalizeRoute(pathname: string): string {
-  const clean = pathname.split("?")[0].split("#")[0];
+  const clean = stripBase(pathname);
   if (clean === "" || clean === "/") return "/";
   const trimmed = clean.replace(/\/+$/, "");
   return trimmed === "/en" ? "/en/" : trimmed;
@@ -816,9 +845,9 @@ export function getAlternateUrl(pathname: string, targetLang: Locale): string {
       normalizeRoute(pair.en) === current,
   );
   if (match) {
-    return match[targetLang];
+    return withBase(match[targetLang]);
   }
-  return targetLang === "en" ? "/en/" : "/";
+  return withBase(targetLang === "en" ? "/en/" : "/");
 }
 
 export function buildLocalizedInquiryMessage(
@@ -1078,13 +1107,13 @@ export function getLocalizedContent(lang: Locale) {
   const isEn = lang === "en";
   const prefix = isEn ? "/en" : "";
   const routes = {
-    home: isEn ? "/en/" : "/",
-    services: `${prefix}/services`,
-    products: isEn ? "/en/products" : "/produits",
-    tiktok: `${prefix}/tiktok`,
-    about: isEn ? "/en/about" : "/a-propos",
-    contact: `${prefix}/contact`,
-    legal: isEn ? "/en/legal" : "/mentions-legales",
+    home: withBase(isEn ? "/en/" : "/"),
+    services: withBase(`${prefix}/services`),
+    products: withBase(isEn ? "/en/products" : "/produits"),
+    tiktok: withBase(`${prefix}/tiktok`),
+    about: withBase(isEn ? "/en/about" : "/a-propos"),
+    contact: withBase(`${prefix}/contact`),
+    legal: withBase(isEn ? "/en/legal" : "/mentions-legales"),
   };
 
   const serviceFamilies = isEn ? EN_SERVICE_FAMILIES : SERVICE_FAMILIES;

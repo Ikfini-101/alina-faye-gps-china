@@ -1,6 +1,7 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 import { SITE } from "@data/constants";
+import { withBase } from "@/config/gps";
 
 const pageTitle = `Page introuvable / Page not found | ${SITE.title}`;
 ---
@@ -20,13 +21,13 @@ const pageTitle = `Page introuvable / Page not found | ${SITE.title}`;
       </p>
       <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <a
-          href="/"
+          href={withBase("/")}
           class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-gps-green px-6 py-3 text-sm font-bold text-white transition hover:bg-gps-green-dark dark:bg-gps-gold dark:text-gps-ink dark:hover:brightness-95"
         >
           Accueil (FR)
         </a>
         <a
-          href="/en/"
+          href={withBase("/en/")}
           class="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-gps-green/25 bg-white/75 px-6 py-3 text-sm font-semibold text-gps-ink transition hover:border-gps-green hover:text-gps-green dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:border-gps-gold dark:hover:text-gps-gold"
         >
           Home (EN)
