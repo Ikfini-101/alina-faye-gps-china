@@ -63,36 +63,39 @@ const hasRegistrationDetails = Boolean(
             </dd>
           </div>
           {
-            hasRegistrationDetails ? (
+            hasRegistrationDetails && (
               <div class="space-y-2 pt-1">
                 {publisher.address && (
-                  <p>
-                    <span class="font-semibold text-gps-green">Adresse : </span>
-                    {publisher.address}
-                  </p>
+                  <div>
+                    <dt class="font-semibold text-gps-green">Adresse</dt>
+                    <dd class="mt-0.5">{publisher.address}</dd>
+                  </div>
                 )}
                 {publisher.rccm && (
-                  <p>
-                    <span class="font-semibold text-gps-green">RCCM : </span>
-                    {publisher.rccm}
-                  </p>
+                  <div>
+                    <dt class="font-semibold text-gps-green">RCCM</dt>
+                    <dd class="mt-0.5">{publisher.rccm}</dd>
+                  </div>
                 )}
                 {publisher.ninea && (
-                  <p>
-                    <span class="font-semibold text-gps-green">NINEA : </span>
-                    {publisher.ninea}
-                  </p>
+                  <div>
+                    <dt class="font-semibold text-gps-green">NINEA</dt>
+                    <dd class="mt-0.5">{publisher.ninea}</dd>
+                  </div>
                 )}
               </div>
-            ) : (
-              <p class="pt-1 text-neutral-600">
-                Les informations complémentaires d'immatriculation sont
-                communiquées sur simple demande via notre contact WhatsApp
-                professionnel.
-              </p>
             )
           }
         </dl>
+        {
+          !hasRegistrationDetails && (
+            <p class="mt-4 border-t border-neutral-100 pt-3 text-sm text-neutral-600">
+              Les informations complémentaires d'immatriculation sont
+              communiquées sur simple demande via notre contact WhatsApp
+              professionnel.
+            </p>
+          )
+        }
       </article>
 
       {

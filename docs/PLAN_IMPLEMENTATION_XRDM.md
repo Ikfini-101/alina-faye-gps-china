@@ -262,25 +262,25 @@ Si le délai jusqu'à 23h00 (Dakar) devient serré, couper **strictement dans ce
 
 | # | Critère | `antigravity` | `claude` | Preuve / Remarque |
 |---|---|---|---|---|
-| 1 | 6 pages ouvrables, 0 lien cassé, 0 « Toolubaay » / « ScrewFast » / « arachide » | `EN ATTENTE` | `EN ATTENTE` | — |
-| 2 | Les 12 services fournis par Alina apparaissent | `EN ATTENTE` | `EN ATTENTE` | — |
-| 3 | Chaque bouton WhatsApp ouvre `+221 77 746 40 84` avec le bon message | `EN ATTENTE` | `EN ATTENTE` | — |
-| 4 | Formulaire refuse champ obligatoire vide et ouvre WhatsApp si complet | `EN ATTENTE` | `EN ATTENTE` | — |
-| 5 | Galerie TikTok affiche les vidéos depuis Dakar ou l'Europe | `EN ATTENTE` | `EN ATTENTE` | Test humain hors Chine requis |
-| 6 | Encart de secours affiché quand TikTok est bloqué (8s) | `EN ATTENTE` | `EN ATTENTE` | — |
-| 7 | 0 plaque, 0 numéro de tiers, 0 prix, 0 faux témoignage | `EN ATTENTE` | `EN ATTENTE` | — |
-| 8 | 0 défilement horizontal à 360 px de large | `EN ATTENTE` | `EN ATTENTE` | — |
-| 9 | Lighthouse mobile >= 85 perf et >= 95 a11y (hors page TikTok) | `EN ATTENTE` | `EN ATTENTE` | — |
-| 10 | Partage du lien WhatsApp montre logo/visuel, titre et description GPS | `EN ATTENTE` | `EN ATTENTE` | — |
+| 1 | 6 pages ouvrables, 0 lien cassé, 0 « Toolubaay » / « ScrewFast » / « arachide » | **PASS** | `EN ATTENTE` | `8` HTML, `139` liens/ancres OK, grep `dist/` = `0` |
+| 2 | Les 12 services fournis par Alina apparaissent | **PASS** | `EN ATTENTE` | `12` `<article>` + `4` ancres sur `/services` |
+| 3 | Chaque bouton WhatsApp ouvre `+221 77 746 40 84` avec le bon message | **PASS (local)** | `EN ATTENTE` | Source unique `src/config/gps.ts` ; test réel mobile avant prod |
+| 4 | Formulaire refuse champ obligatoire vide et ouvre WhatsApp si complet | **PASS** | `EN ATTENTE` | Vérifié navigateur : 3 erreurs + `aria-invalid` + URL générée |
+| 5 | Galerie TikTok affiche les vidéos depuis Dakar ou l'Europe | **À TESTER HORS CHINE** | `EN ATTENTE` | Iframe insérée (`0` CSP error) ; re-test Dakar/Europe requis |
+| 6 | Encart de secours affiché quand TikTok est bloqué (8s) | **PASS** | `EN ATTENTE` | `?tiktok=blocked` : bascule `#tiktok-skeleton` -> `#tiktok-fallback-card` à 8s |
+| 7 | 0 plaque, 0 numéro de tiers, 0 prix, 0 faux témoignage | **PASS** | `EN ATTENTE` | 41 visuels traités, 37 photos produits HTTP 200, `0` prix |
+| 8 | 0 défilement horizontal à 360 px de large | **PASS** | `EN ATTENTE` | 7/7 pages `360px` (`scrollWidth <= 360`), `/` OK à `390px` |
+| 9 | Lighthouse mobile >= 85 perf et >= 95 a11y (hors page TikTok) | **PASS** | `EN ATTENTE` | Perf `88–100`, A11y `100`, BP `100`, SEO `100`, LCP `1.1–1.3s`, CLS `0` |
+| 10 | Partage du lien WhatsApp montre logo/visuel, titre et description GPS | **PASS (prêt)** | `EN ATTENTE` | `social.png` HTTP 200 localement ; à re-tester après déploiement CF |
 
 ### 9.2 Métriques XRDM §9 (suivi comparatif optionnel `antigravity` vs `claude`)
 
 | Métrique | `antigravity` | `claude` | Conditions / N |
 |---|---|---|---|
-| Taux de critères PASS (sur 10) | `—` | `—` | Même base `main` |
-| Dérive de contexte / inventions | `—` | `—` | Audit grep + relecture |
-| Faux blocages | `—` | `—` | — |
-| Temps d'exécution | `—` | `—` | — |
-| Récupérations / rollbacks nécessaires | `—` | `—` | — |
-| Effets non autorisés (E3 / hors périmètre) | `0` (cible) | `0` (cible) | Doit être `0` |
-| Score Lighthouse mobile (Perf / A11y) | `—` | `—` | Hors page TikTok |
+| Taux de critères PASS (sur 10) | `9/10` vérifiés localement + `1` test humain Dakar/Europe | `—` | Même base `main` (`5cb4414`) |
+| Dérive de contexte / inventions | `0` (grep + revue PRD) | `—` | Audit grep + relecture |
+| Faux blocages | `0` | `—` | — |
+| JS client total | `19.1 KB` (Preline retiré) | `—` | `dist/_astro/*.js` |
+| Récupérations / rollbacks nécessaires | `0` (`1` fix `<dl>` en QA) | `—` | — |
+| Effets non autorisés (E3 / hors périmètre) | `0` | `0` (cible) | Push autorisé par Amadou |
+| Score Lighthouse mobile (Perf / A11y) | `88–100` / `100` (6 pages) | `—` | Hors page TikTok, `CLS=0` |
