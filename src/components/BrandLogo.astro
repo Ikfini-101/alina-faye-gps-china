@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import { BRAND } from "@/config/gps";
+
 interface Props {
   class?: string;
 }
@@ -7,27 +10,21 @@ const { class: className } = Astro.props;
 ---
 
 <span class={`inline-flex items-center gap-2.5 ${className || ""}`}>
-  <svg
-    width="36"
-    height="36"
-    viewBox="0 0 64 64"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-    class="h-9 w-9 shrink-0"
-  >
-    <rect width="64" height="64" rx="14" fill="#1D3D25"></rect>
-    <path
-      d="M32 14C24.82 14 19 19.82 19 27C19 36.75 32 50 32 50C32 50 45 36.75 45 27C45 19.82 39.18 14 32 14Z"
-      stroke="#C9A44C"
-      stroke-width="3.5"
-      stroke-linejoin="round"></path>
-    <circle cx="32" cy="27" r="5" fill="#C9A44C"></circle>
-  </svg>
-  <span class="flex flex-col leading-tight">
-    <span class="text-sm font-extrabold tracking-wide text-gps-green">GPS</span>
-    <span class="text-[11px] font-medium text-neutral-600">
-      Global Partner Services
+  <Image
+    src={BRAND.logo}
+    alt={`${BRAND.name} — logo`}
+    width={140}
+    height={78}
+    loading="eager"
+    format="webp"
+    class="h-10 w-auto shrink-0 object-contain md:h-11"
+  />
+  <span class="hidden flex-col leading-tight sm:flex">
+    <span class="font-heading text-xs font-extrabold tracking-wide text-gps-green">
+      {BRAND.shortName}
+    </span>
+    <span class="text-[11px] font-medium text-neutral-700">
+      {BRAND.name}
     </span>
   </span>
 </span>

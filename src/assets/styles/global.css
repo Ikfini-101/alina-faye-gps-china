@@ -1,6 +1,7 @@
-@import 'tailwindcss';
-@import 'preline/variants.css';
-@plugin '@tailwindcss/forms';
+@import "@fontsource-variable/montserrat";
+@import "tailwindcss";
+@import "preline/variants.css";
+@plugin "@tailwindcss/forms";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -11,9 +12,22 @@
   --color-black: #000;
   --color-white: #fff;
 
+  /* Identité visuelle GPS (PRD §6)
+   * Règle contraste WCAG AA :
+   * - Ne JAMAIS utiliser --color-gps-gold (#C9A44C) pour du texte sur fond clair (#F7F6F2 / #FFFFFF, ratio ~2.2:1).
+   * - Utiliser #C9A44C pour les accents, bordures, icônes décoratives, boutons avec texte sombre #141A15 (ratio ~7.4:1 AAA),
+   *   ou texte/accents sur fond vert #1D3D25 (ratio ~5.1:1 AA).
+   */
   --color-gps-green: #1d3d25;
+  --color-gps-green-dark: #152e1b;
+  --color-gps-green-soft: #eaf1ec;
   --color-gps-gold: #c9a44c;
+  --color-gps-gold-soft: #f5eedc;
   --color-gps-bg: #f7f6f2;
+  --color-gps-ink: #141a15;
+
+  --font-heading: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --color-gray-50: oklch(0.985 0.002 247.839);
   --color-gray-100: oklch(0.967 0.003 264.542);
@@ -97,18 +111,44 @@
     border-color: var(--color-gray-200, currentColor);
   }
 
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-gps-bg);
+    color: #1f2937;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
 }
 
-body {
-  background-color: #f7f6f2;
-  color: #1f2937;
-}
-
 .dark body {
   background-color: #142819;
   color: #f3f4f6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

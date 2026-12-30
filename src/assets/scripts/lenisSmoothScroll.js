@@ -2,8 +2,12 @@ import "@styles/lenis.css";
 
 import Lenis from "lenis";
 
-// Script to handle Lenis library settings for smooth scrolling
-// https://github.com/darkroomengineering/lenis
-const lenis = new Lenis({
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+if (!prefersReducedMotion) {
+  new Lenis({
     autoRaf: true,
-});
+  });
+}
