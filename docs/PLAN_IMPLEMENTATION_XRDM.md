@@ -283,4 +283,14 @@ Si le délai jusqu'à 23h00 (Dakar) devient serré, couper **strictement dans ce
 | JS client total | `19.1 KB` (Preline retiré) | `—` | `dist/_astro/*.js` |
 | Récupérations / rollbacks nécessaires | `0` (`1` fix `<dl>` en QA) | `—` | — |
 | Effets non autorisés (E3 / hors périmètre) | `0` | `0` (cible) | Push autorisé par Amadou |
-| Score Lighthouse mobile (Perf / A11y) | `88–100` / `100` (6 pages) | `—` | Hors page TikTok, `CLS=0` |
+| Score Lighthouse mobile (Perf / A11y) | `88–100` / `100` (6 pages V1) ; **`85–100` / `100`** (6 pages FR/EN V1.1) | `—` | Hors page TikTok, `CLS=0`, `BP=100`, `SEO=100` |
+
+---
+
+## 10. Évolutions V1.1 réalisées (Phases 7 → 9, validées par Amadou)
+
+| Phase | Commit | Contenu & Preuves |
+|---|---|---|
+| **Phase 7 (`PH7-GLASS-THEME-VIDEO`)** | `b3ca9bf` | Vidéo Guangzhou compressée (`2 481,2 KB` → `291,3 KB` MP4 `-88,3%`, `334,5 KB` WebM `-86,5%`, `44,2 KB` poster WebP), `BackgroundVideo.astro` différé, Liquid Glass WCAG AA (`global.css`), `ThemeToggle.astro` clair/sombre + anti-flash `<head>`. Filigrane `iStock / Getty Images` isolé dans `BACKGROUND_MEDIA` pour remplacement avant Phase 6. |
+| **Phase 8 (`PH8-I18N-FR-EN`)** | `9563e31` | Bilingue FR/EN statique (`15` pages HTML : 7 FR + 7 EN + 404), `astro.config.mjs` `i18n` + sitemap `i18n`, `ROUTE_PAIRS` / `getAlternateUrl()` / `getLocalizedContent(lang)` dans `src/config/gps.ts` (WhatsApp unique), `LanguageSwitch.astro`, `hreflang` + `og:locale`, `7` vues partagées `*View.astro`. `448` liens/ancres OK, `NEG_HITS_COUNT=0`. |
+| **Phase 9 (`PH9-QA-V1.1`)** | *(en cours de commit)* | QA navigateur `360×800` sur les `14` pages FR/EN (`0` débordement), bascule clair/sombre persistante, vidéo différée (`HTTP 206`, `0` erreur CSP), switch `/produits` ↔ `/en/products`, `12` services EN, validation `/en/contact`, tuning perf mobile (flou fond unique `< 768px` + `<meta charset>` en tête de `<head>` + vidéo différée `2500 ms`) : Lighthouse mobile **Perf `85–100`, A11y `100`, BP `100`, SEO `100`, LCP `1.0–1.6s`, CLS `0`, `CONTRAST=1`**. |
