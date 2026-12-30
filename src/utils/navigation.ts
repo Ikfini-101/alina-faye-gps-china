@@ -1,33 +1,37 @@
+import { SITE } from "@data/constants";
+
 const navBarLinks = [
   { name: "Accueil", url: "/" },
-  { name: "Produits", url: "/products" },
-  { name: "Impact", url: "/impact" },
-  { name: "Technologie", url: "/technology" },
-  { name: "Traçabilité", url: "/traceability" },
+  { name: "Services", url: "/services" },
+  { name: "Produits", url: "/produits" },
+  { name: "TikTok", url: "/tiktok" },
+  { name: "À propos", url: "/a-propos" },
   { name: "Contact", url: "/contact" },
 ];
 
 const footerLinks = [
   {
-    section: "GIE TooluBaay",
+    section: "Navigation",
     links: [
       { name: "Accueil", url: "/" },
-      { name: "Produits & Impact", url: "/products" },
-      { name: "Module Traçabilité", url: "/traceability" },
+      { name: "Services", url: "/services" },
+      { name: "Produits", url: "/produits" },
+      { name: "Galerie TikTok", url: "/tiktok" },
     ],
   },
   {
-    section: "Partenaires",
+    section: "Informations",
     links: [
-      { name: "Devenir Partenaire", url: "/contact" },
-      { name: "Technologie", url: "/technology" },
+      { name: "À propos", url: "/a-propos" },
+      { name: "Contact", url: "/contact" },
+      { name: "Mentions légales", url: "/mentions-legales" },
     ],
   },
 ];
 
 const socialLinks = {
-  facebook: "https://www.facebook.com/",
-  x: "https://twitter.com/",
+  tiktok: SITE.tiktokUrl,
+  whatsapp: SITE.whatsappUrl,
 };
 
 export default {

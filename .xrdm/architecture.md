@@ -38,10 +38,10 @@ Version anglaise, blog/articles, paiement en ligne, compte client, panier, prix 
 
 | # | Piège | Statut | Action / Preuve |
 |---|---|---|---|
-| 1 | Formulaire & clés Web3Forms en dur | **PURGÉ EN PHASE 0** | `functions/api/contact.js`, `test_web3forms.js` **et** `src/components/sections/misc/ContactForm.astro` (contenant une clé `access_key` Web3Forms en dur détectée avant `git init`) supprimés. Scan anti-secrets = `0` hit. Restera à retirer la dépendance `"resend"` de `package.json` en Phase 1. |
-| 2 | CSP bloquant TikTok (`vercel.json`) | `À FAIRE (Phase 1 & 4)` | Créer `public/_headers` Cloudflare Pages autorisant `https://www.tiktok.com` et les domaines TikTok constatés au test réel. |
-| 3 | Hébergeurs mélangés (CF + Vercel) | `À FAIRE (Phase 1)` | Supprimer `vercel.json` et `process-html.mjs` ; retirer `node process-html.mjs` du script `build` dans `package.json`. |
-| 4 | Adresse du site `screwfast.uk` | `À FAIRE (Phase 1)` | Remplacer `site` et les balises OG dans `astro.config.mjs`. |
+| 1 | Formulaire & clés Web3Forms en dur | **PURGÉ (Phase 0 & Phase 1)** | `functions/api/contact.js`, `test_web3forms.js` et `src/components/sections/misc/ContactForm.astro` supprimés en Phase 0 ; dépendance `"resend"` retirée de `package.json` en Phase 1. Scan anti-secrets et grep négatif = `0` hit. |
+| 2 | CSP bloquant TikTok (`vercel.json`) | **CORRIGÉ EN PHASE 1** *(à revalider au test live Phase 4)* | `vercel.json` supprimé ; `public/_headers` créé pour Cloudflare Pages avec CSP autorisant `https://www.tiktok.com` et les CDN TikTok. |
+| 3 | Hébergeurs mélangés (CF + Vercel) | **CORRIGÉ EN PHASE 1** | `vercel.json` et `process-html.mjs` supprimés ; script `build` dans `package.json` réduit à `astro check && astro build`. |
+| 4 | Adresse du site `screwfast.uk` | **CORRIGÉ EN PHASE 1** | `astro.config.mjs` configuré avec `process.env.PUBLIC_SITE_URL || "https://alina-faye-gps-china.pages.dev"` ; `images.unsplash.com`, Starlight et MDX retirés. |
 
 ## 5. Origine exacte du socle
 

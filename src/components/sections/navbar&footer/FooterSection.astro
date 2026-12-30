@@ -1,53 +1,35 @@
 ---
-// Import the necessary dependencies
-import FooterSocialLink from "@components/ui/links/FooterSocialLink.astro";
-import EmailFooterInput from "@components/ui/forms/input/EmailFooterInput.astro";
-import enStrings from "@utils/en/navigation.ts";
-import frStrings from "@utils/navigation.ts";
-import Icon from "@components/ui/icons/Icon.astro";
 import BrandLogo from "@components/BrandLogo.astro";
+import frStrings from "@utils/navigation.ts";
 import { SITE } from "@data/constants";
-
-// Select the correct translation based on the page's lang prop:
-const strings = Astro.currentLocale === "en" ? enStrings : frStrings;
-
-// Define the variables that will be used in this component
-const sectionThreeTitle: string = Astro.currentLocale === "fr" ? "Rester à jour" : "Stay up to date";
-const sectionThreeContent: string = Astro.currentLocale === "fr" ? "Restez informé des derniers outils et des offres exclusives." :
-  "Stay updated with the latest tools and exclusive deals.";
-const crafted: string = Astro.currentLocale === "fr" ? "Fabriqué par" : "Crafted by";
 ---
 
-<footer class="w-full bg-neutral-300/40 backdrop-blur-md dark:bg-neutral-900/40 border-t border-white/20 dark:border-neutral-800/30">
+<footer class="mt-auto w-full border-t border-neutral-200 bg-white">
   <div
-    class="mx-auto w-full max-w-[85rem] px-4 py-10 sm:px-6 lg:px-16 lg:pt-20 2xl:max-w-(--breakpoint-2xl)"
+    class="mx-auto w-full max-w-[85rem] px-4 py-10 sm:px-6 lg:px-16 lg:pt-14 2xl:max-w-(--breakpoint-2xl)"
   >
-    <div class="grid grid-cols-2 gap-6 md:grid-cols-4 lg:grid-cols-5">
-      <div class="col-span-full lg:col-span-1">
-        <!-- Brand Logo -->
-        <BrandLogo class="h-auto w-32" />
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="space-y-3">
+        <BrandLogo />
+        <p class="text-sm text-neutral-600">{SITE.tagline}</p>
+        <p class="text-xs text-neutral-500">
+          {SITE.locations.china} · {SITE.locations.senegal}
+        </p>
       </div>
-      <!-- An array of links for Product and Company sections -->
+
       {
-        strings.footerLinks.map((section) => (
-          <div class="col-span-1">
-            <h3 class="font-bold text-neutral-800 dark:text-neutral-200">
-              {section.section}
-            </h3>
-            <ul class="mt-3 grid space-y-3">
-              {section.links.map((link, index) => (
+        frStrings.footerLinks.map((section) => (
+          <div>
+            <h3 class="text-sm font-bold text-gps-green">{section.section}</h3>
+            <ul class="mt-3 space-y-2">
+              {section.links.map((link) => (
                 <li>
                   <a
                     href={link.url}
-                    class="inline-flex gap-x-2 rounded-lg text-neutral-600 outline-hidden ring-zinc-500 transition duration-300 hover:text-neutral-500 focus-visible:ring-3 dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-neutral-300 dark:focus:outline-hidden"
+                    class="inline-flex min-h-[36px] items-center rounded-md text-sm text-neutral-700 outline-hidden ring-gps-green/40 transition hover:text-gps-green focus-visible:ring-3"
                   >
                     {link.name}
                   </a>
-                  {section.section === "Company" && index === 2 ? (
-                    <span class="ms-1 inline rounded-lg bg-orange-500 px-2 py-1 text-xs font-bold text-neutral-50">
-                      We're hiring!
-                    </span>
-                  ) : null}
                 </li>
               ))}
             </ul>
@@ -55,45 +37,50 @@ const crafted: string = Astro.currentLocale === "fr" ? "Fabriqué par" : "Crafte
         ))
       }
 
-      <div class="col-span-2">
-        <h3 class="font-bold text-neutral-800 dark:text-neutral-200">
-          {sectionThreeTitle}
-        </h3>
-
-        <form>
-          <EmailFooterInput />
-          <p class="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
-            {sectionThreeContent}
-          </p>
-        </form>
+      <div class="space-y-3">
+        <h3 class="text-sm font-bold text-gps-green">Contact direct</h3>
+        <div class="flex flex-col gap-2 text-sm">
+          <a
+            href={SITE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gps-green px-4 py-2 font-semibold text-white transition hover:opacity-90"
+          >
+            WhatsApp : {SITE.whatsappDisplay}
+          </a>
+          <a
+            href={SITE.tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-neutral-300 px-4 py-2 font-medium text-neutral-700 transition hover:border-gps-green hover:text-gps-green"
+          >
+            TikTok : {SITE.tiktokHandle}
+          </a>
+        </div>
       </div>
     </div>
 
     <div
-      class="mt-9 grid gap-y-2 sm:mt-12 sm:flex sm:items-center sm:justify-between sm:gap-y-0"
+      class="mt-10 flex flex-col gap-2 border-t border-neutral-200 pt-6 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between"
     >
-        <p class="text-sm text-neutral-600 dark:text-neutral-400">
-          <span id="current-year"></span> {SITE.title} by XELQOOM LAB
-        </p>
-
-      <!-- Social Brands -->
-      <div>
-        <FooterSocialLink url={strings.socialLinks.facebook}
-          ><Icon name="facebookFooter" />
-        </FooterSocialLink>
-
-        <FooterSocialLink url={strings.socialLinks.x}
-          ><Icon name="xFooter" /></FooterSocialLink
+      <p>
+        © <span id="current-year"></span> {SITE.title}. Tous droits réservés.
+      </p>
+      <p>
+        <a
+          href="/mentions-legales"
+          class="underline-offset-2 hover:text-gps-green hover:underline"
         >
-
-
-      </div>
+          Mentions légales et confidentialité
+        </a>
+      </p>
     </div>
 
     <script>
-      const year = new Date().getFullYear();
-      const element = document.getElementById("current-year");
-      element!.innerText = year.toString();
+      const yearEl = document.getElementById("current-year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear().toString();
+      }
     </script>
   </div>
 </footer>

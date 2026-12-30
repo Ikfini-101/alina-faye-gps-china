@@ -1,25 +1,25 @@
 {
-  "subTitle": "Posez-nous toutes vos questions sur notre GIE et nos produits, et obtenez des réponses factuelles.",
+  "subTitle": "Les réponses essentielles avant de démarrer votre projet d'achat en Chine.",
   "faqs": [
     {
-      "question": "D'où provient la pâte d'arachide TooluBaay ?",
-      "answer": "Notre pâte d'arachide premium est cultivée et transformée par nos GIE de femmes partenaires dans les régions de Tambacounda et Kaffrine au Sénégal. C'est un produit 100% local, naturel et garanti sans aflatoxine."
+      "question": "Comment savoir si mon fournisseur est réel ?",
+      "answer": "Nous le vérifions sur place avant votre paiement."
     },
     {
-      "question": "En quoi consiste votre approche AgriTech ?",
-      "answer": "Nous mettons à disposition de nos producteurs une application mobile avec un conseiller IA vocal dans les langues locales (Wolof, Pulaar, Mandingue), un suivi agroclimatique personnalisé, et un diagnostic des maladies des cultures par photo pour améliorer leur rendement et résilience."
+      "question": "Dois-je venir en Chine ?",
+      "answer": "Non, nous achetons pour vous à distance. Si vous venez, nous vous accompagnons."
     },
     {
-      "question": "Faites-vous de la vente en gros B2B ?",
-      "answer": "Absolument. Nous accompagnons les professionnels de la Grande et Moyenne Surface (GMS), les hôtels et les grossistes régionaux. Contactez notre équipe commerciale pour discuter d'un partenariat et de nos conditions tarifaires avantageuses."
+      "question": "Comment mes marchandises sont-elles expédiées ?",
+      "answer": "En conteneur ou en fret aérien, avec un suivi jusqu'à l'arrivée."
     },
     {
-      "question": "Comment TooluBaay soutient-il les femmes rurales ?",
-      "answer": "TooluBaay assure un prix d'achat juste et garanti, fournit des machines de transformation et des formations, et restructure toute la chaîne de valeur. Cette approche a permis d'augmenter les revenus de nos GIE partenaires de 25 % en Phase 1."
+      "question": "Où récupérer mes marchandises ?",
+      "answer": "À notre local de Dakar. Pour les autres pays, contactez-nous."
     },
     {
-      "question": "L'application mobile est-elle disponible sans connexion internet ?",
-      "answer": "Notre solution intègre des alertes vocales régulières et une conception pensée pour les zones rurales où la connexion peut être limitée. Les fonctionnalités de base comme le diagnostic peuvent synchroniser les données dès le retour d'une connexion."
+      "question": "Combien ça coûte, et combien de temps ?",
+      "answer": "Cela dépend du produit et du transport : demandez un devis."
     }
   ]
 }

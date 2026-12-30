@@ -1,37 +1,35 @@
 ---
-// Import the necessary components
 import MainLayout from "@/layouts/MainLayout.astro";
-import ContactSection from "@components/sections/fr/ContactSection_fr.astro";
 import { SITE } from "@data/constants";
 
-const pageTitle: string = `Nous Contacter | ${SITE.title}`;
-const metaDescription =
-  "Vous avez des questions sur nos produits, nos GIE ou souhaitez discuter d'un partenariat B2B ? Contactez l'équipe TooluBaay pour échanger sur nos solutions AgriTech et notre pâte d'arachide premium.";
-const ogTitle = "Nous Contacter | TooluBaay";
+const pageTitle = `Contact | ${SITE.title}`;
 ---
 
 <MainLayout
   title={pageTitle}
   lang="fr"
-  customDescription={metaDescription}
-  customOgTitle={ogTitle}
-  structuredData={{
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": "https://toolubaay.com/fr/contact",
-    url: "https://toolubaay.com/fr/contact",
-    name: "Nous Contacter | TooluBaay",
-    description:
-      "Vous avez des questions sur nos produits, nos GIE ou souhaitez discuter d'un partenariat B2B ? Contactez l'équipe TooluBaay pour échanger sur nos solutions AgriTech et notre pâte d'arachide premium.",
-    isPartOf: {
-      "@type": "WebSite",
-      url: "https://toolubaay.com/fr/",
-      name: "TooluBaay",
-      description:
-        "TooluBaay propose de la pâte d'arachide premium et des solutions AgriTech pour renforcer les GIE de femmes rurales au Sénégal.",
-    },
-    inLanguage: "fr",
-  }}
+  customDescription="Contactez Global Partner Services sur WhatsApp pour sécuriser vos achats en Chine."
+  customOgTitle={pageTitle}
 >
-  <ContactSection />
+  <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold text-neutral-900 sm:text-4xl">Contact</h1>
+    <p class="mt-4 text-neutral-700">
+      Échangez directement avec notre équipe sur WhatsApp pour toute demande de
+      devis, de vérification de fournisseur ou d'expédition.
+    </p>
+    <div class="mt-8 rounded-2xl border border-neutral-200 bg-white p-6">
+      <p class="text-sm font-semibold text-neutral-600">WhatsApp</p>
+      <p class="mt-1 text-xl font-bold text-gps-green">
+        {SITE.whatsappDisplay}
+      </p>
+      <a
+        href={SITE.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gps-green px-6 py-3 text-sm font-bold text-white transition hover:opacity-90"
+      >
+        Ouvrir WhatsApp
+      </a>
+    </div>
+  </section>
 </MainLayout>

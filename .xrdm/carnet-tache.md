@@ -5,15 +5,15 @@
 | **Objectif** | Construire le site V1 Global Partner Services (6 pages FR + Mentions légales) sur socle Toolubaay nettoyé, prêt pour aperçu avant 23h00 (heure de Dakar) |
 | **Branche active** | `antigravity` (branche parallèle prête : `claude`, base commune : `main`) |
 | **Dernière mise à jour** | 2026-12-30 |
-| **Statut global** | `PHASE 0 TERMINÉE — En attente du GO pour push et/ou Phase 1` |
+| **Statut global** | `PHASE 1 TERMINÉE EN LOCAL SUR antigravity — Push initial effectué (5cb4414)` |
 
 ## État des phases
 
 | Phase | Intitulé | Niveau | Statut |
 |---|---|---|---|
-| **Phase 0** | Bootstrap dépôt, purge préventive, PRD, Plan XRDM, `.xrdm/`, branches | `E2` | **Terminée** |
-| **Phase 1** | Nettoyage Toolubaay & 4 pièges PRD §7 | `E2` | En attente (`GO`) |
-| **Phase 2** | Config unique `src/config/gps.ts`, Design System & médias sécurisés | `E2` | En attente |
+| **Phase 0** | Bootstrap dépôt, purge préventive, PRD, Plan XRDM, `.xrdm/`, branches + **push initial `origin` (`5cb4414`)** | `E2` / `E3` | **Terminée et poussée** |
+| **Phase 1** | Nettoyage Toolubaay & 4 pièges PRD §7 | `E2` | **Terminée (locale, non poussée)** |
+| **Phase 2** | Config unique `src/config/gps.ts`, Design System & médias sécurisés | `E2` | En attente (`GO`) |
 | **Phase 3** | Lot 1 : Layout, Accueil, Services, Contact *(19h30 Dakar)* | `E2` | En attente |
 | **Phase 4** | Lot 2 : Produits, TikTok, À propos, Mentions légales *(21h00 Dakar)* | `E2` | En attente |
 | **Phase 5** | Recette complète PRD §8 & métriques XRDM §9 *(22h00 Dakar)* | `E1` | En attente |
@@ -21,8 +21,9 @@
 
 ## Blocages et confirmations attendues (Alina / Amadou)
 
-- [ ] **Validation humaine** : `GO` pour pousser `main`, `antigravity`, `claude` vers `origin` (effet `E3`).
-- [ ] **Validation humaine** : `GO` pour démarrer la **Phase 1** sur `antigravity`.
+- [x] **Validation humaine** : `GO` pour pousser `main`, `antigravity`, `claude` vers `origin` (`5cb4414` poussé le 2026-12-30).
+- [x] **Validation humaine** : `GO` pour démarrer la **Phase 1** sur `antigravity` (exécutée en local).
+- [ ] **Validation humaine** : `GO` pour lancer la **Phase 2** (et/ou pousser le commit Phase 1 d'`antigravity` vers `origin`).
 - [ ] Adresse et horaires du local de Dakar *(fallback V1 : « Dakar, adresse communiquée sur WhatsApp »)*.
 - [ ] Email professionnel *(fallback V1 : masqué)*.
 - [ ] Logo d'origine PNG transparent ou SVG *(fallback V1 : détourage provisoire `02.32.02` + texte)*.
@@ -37,5 +38,5 @@
 ## Prochaine action
 
 Attendre l'arbitrage explicite d'Amadou :
-1. `GO` pour pousser les 3 branches (`main`, `antigravity`, `claude`) sur GitHub (`origin`).
-2. `GO` pour lancer la **Phase 1** sur la branche `antigravity`.
+1. `GO` pour lancer la **Phase 2** (config unique `src/config/gps.ts`, charte graphique complète, pipeline AVIF/WebP sécurisé avec masquage plaques et recadrage gobelets).
+2. Optionnel : `GO` pour pousser le nouveau commit Phase 1 d'`antigravity` vers `origin`.
