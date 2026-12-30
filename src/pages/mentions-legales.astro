@@ -1,0 +1,129 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import HeroSectionAlt from "@components/sections/landing/HeroSectionAlt.astro";
+import { BRAND, LEGAL_CONTENT, PAGES_META, buildWhatsAppUrl } from "@/config/gps";
+
+const publisher = LEGAL_CONTENT.publisher;
+const hasRegistrationDetails = Boolean(
+  publisher.rccm || publisher.ninea || publisher.address,
+);
+---
+
+<MainLayout
+  title={PAGES_META.mentionsLegales.title}
+  customDescription={PAGES_META.mentionsLegales.description}
+  customOgTitle={PAGES_META.mentionsLegales.title}
+  originPage="Mentions légales"
+  lang="fr"
+>
+  <section class="mx-auto max-w-3xl py-10 sm:py-14">
+    <h1
+      class="text-balance font-heading text-3xl font-extrabold leading-tight tracking-tight text-gps-ink sm:text-4xl"
+    >
+      Mentions légales et confidentialité
+    </h1>
+    <p class="mt-4 text-sm leading-relaxed text-neutral-700 sm:text-base">
+      Informations relatives à l'éditeur du site et à la protection de vos
+      échanges lors de votre visite.
+    </p>
+
+    <div class="mt-10 space-y-8">
+      <article class="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
+        <h2 class="font-heading text-xl font-bold text-gps-ink">
+          Éditeur du site
+        </h2>
+        <dl class="mt-4 space-y-3 text-sm text-neutral-700">
+          <div class="border-b border-neutral-100 pb-3">
+            <dt class="font-semibold text-gps-green">Nom commercial</dt>
+            <dd class="mt-0.5">{publisher.name}</dd>
+          </div>
+          <div class="border-b border-neutral-100 pb-3">
+            <dt class="font-semibold text-gps-green">
+              Direction de la publication
+            </dt>
+            <dd class="mt-0.5">{publisher.director}</dd>
+          </div>
+          <div class="border-b border-neutral-100 pb-3">
+            <dt class="font-semibold text-gps-green">Implantations</dt>
+            <dd class="mt-0.5">{publisher.locations}</dd>
+          </div>
+          <div class="border-b border-neutral-100 pb-3">
+            <dt class="font-semibold text-gps-green">Contact professionnel</dt>
+            <dd class="mt-0.5">
+              <a
+                href={buildWhatsAppUrl(
+                  "Bonjour GPS, je vous contacte au sujet des mentions légales.",
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-gps-ink underline decoration-gps-gold decoration-2 underline-offset-4 hover:text-gps-green"
+              >
+                WhatsApp : {publisher.whatsapp}
+              </a>
+            </dd>
+          </div>
+          {
+            hasRegistrationDetails ? (
+              <div class="space-y-2 pt-1">
+                {publisher.address && (
+                  <p>
+                    <span class="font-semibold text-gps-green">Adresse : </span>
+                    {publisher.address}
+                  </p>
+                )}
+                {publisher.rccm && (
+                  <p>
+                    <span class="font-semibold text-gps-green">RCCM : </span>
+                    {publisher.rccm}
+                  </p>
+                )}
+                {publisher.ninea && (
+                  <p>
+                    <span class="font-semibold text-gps-green">NINEA : </span>
+                    {publisher.ninea}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <p class="pt-1 text-neutral-600">
+                Les informations complémentaires d'immatriculation sont
+                communiquées sur simple demande via notre contact WhatsApp
+                professionnel.
+              </p>
+            )
+          }
+        </dl>
+      </article>
+
+      {
+        LEGAL_CONTENT.privacySections.map((section) => (
+          <article class="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
+            <h2 class="font-heading text-xl font-bold text-gps-ink">
+              {section.title}
+            </h2>
+            <p class="mt-3 text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+              {section.body}
+            </p>
+          </article>
+        ))
+      }
+
+      <article class="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-8">
+        <h2 class="font-heading text-xl font-bold text-gps-ink">
+          Propriété intellectuelle
+        </h2>
+        <p class="mt-3 text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+          Les textes, éléments graphiques et contenus présentés sur ce site sont
+          la propriété de {BRAND.name} ou de leurs titulaires respectifs. Toute
+          reproduction sans autorisation préalable est interdite.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <HeroSectionAlt
+    title={BRAND.finalTagline}
+    subTitle={BRAND.slogan}
+    originPage="Mentions légales"
+  />
+</MainLayout>

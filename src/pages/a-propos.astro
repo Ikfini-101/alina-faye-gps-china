@@ -1,0 +1,119 @@
+---
+import { Image } from "astro:assets";
+import MainLayout from "@/layouts/MainLayout.astro";
+import FeaturesGeneral from "@components/sections/features/FeaturesGeneral.astro";
+import HeroSectionAlt from "@components/sections/landing/HeroSectionAlt.astro";
+import { ABOUT_CONTENT, BRAND, PAGES_META } from "@/config/gps";
+---
+
+<MainLayout
+  title={PAGES_META.aPropos.title}
+  customDescription={PAGES_META.aPropos.description}
+  customOgTitle={PAGES_META.aPropos.title}
+  originPage="À propos"
+  lang="fr"
+>
+  <section class="grid gap-8 py-10 sm:py-14 lg:grid-cols-12 lg:items-center lg:gap-12">
+    <div class="lg:col-span-6">
+      <h1
+        class="text-balance font-heading text-3xl font-extrabold leading-tight tracking-tight text-gps-ink sm:text-4xl lg:text-5xl"
+      >
+        À propos de Global Partner Services
+      </h1>
+      <p class="mt-2 text-base font-semibold text-gps-green">
+        {ABOUT_CONTENT.role}
+      </p>
+      <p
+        class="mt-5 max-w-[60ch] text-pretty text-base leading-relaxed text-neutral-700 sm:text-lg"
+      >
+        {ABOUT_CONTENT.missionText}
+      </p>
+      <div class="mt-4 space-y-3 text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+        {ABOUT_CONTENT.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div class="overflow-hidden rounded-3xl border border-neutral-200 bg-white p-2 shadow-sm">
+        <div class="overflow-hidden rounded-[20px]">
+          <Image
+            src={ABOUT_CONTENT.portraitMain}
+            alt={ABOUT_CONTENT.portraitMainAlt}
+            class="aspect-[4/3] w-full object-cover object-top"
+            loading="eager"
+            fetchpriority="high"
+            format="webp"
+            widths={[480, 760, 1080]}
+            sizes="(max-width: 1023px) 100vw, 48vw"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Présence Guangzhou & Dakar + photo conférence -->
+  <section class="py-10 lg:py-14">
+    <div class="grid gap-8 rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div class="space-y-6 lg:col-span-6">
+        <h2 class="font-heading text-2xl font-bold leading-tight text-gps-ink sm:text-3xl">
+          Une présence entre Guangzhou et Dakar
+        </h2>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-neutral-200 bg-gps-bg p-5">
+            <h3 class="font-heading text-base font-bold text-gps-green">
+              {BRAND.locations.china}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+              Vérification des fournisseurs sur place, accompagnement sur les
+              marchés, contrôle qualité avant expédition et préparation des
+              chargements.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-neutral-200 bg-gps-bg p-5">
+            <h3 class="font-heading text-base font-bold text-gps-green">
+              Dakar, Sénégal
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+              {BRAND.locations.senegal}. Réception et organisation du retrait de
+              vos marchandises à l'arrivée.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="lg:col-span-6">
+        <div class="overflow-hidden rounded-2xl border border-neutral-200">
+          <Image
+            src={ABOUT_CONTENT.portraitEvent}
+            alt={ABOUT_CONTENT.portraitEventAlt}
+            class="aspect-[4/3] w-full object-cover object-top"
+            loading="lazy"
+            format="webp"
+            widths={[480, 760]}
+            sizes="(max-width: 1023px) 100vw, 45vw"
+          />
+        </div>
+        <figcaption class="mt-2 text-xs text-neutral-600">
+          Alina Faye, directrice de Global Partner Services.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Les quatre forces -->
+  <FeaturesGeneral
+    title="Nos quatre forces"
+    subTitle="Un accompagnement concret à chaque étape de vos achats en Chine."
+    features={ABOUT_CONTENT.strengths}
+  />
+
+  <HeroSectionAlt
+    title={BRAND.finalTagline}
+    subTitle={BRAND.slogan}
+    originPage="À propos"
+    secondaryLabel="Découvrir nos services"
+    secondaryUrl="/services"
+  />
+</MainLayout>

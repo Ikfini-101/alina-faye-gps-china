@@ -1,0 +1,269 @@
+---
+import { Image } from "astro:assets";
+import MainLayout from "@/layouts/MainLayout.astro";
+import HeroSectionAlt from "@components/sections/landing/HeroSectionAlt.astro";
+import {
+  BRAND,
+  PAGES_META,
+  PRODUCT_CATEGORIES,
+  buildInquiryMessage,
+  buildWhatsAppUrl,
+  type ProductPhoto,
+} from "@/config/gps";
+
+interface VehicleGroup {
+  name: string;
+  photos: ProductPhoto[];
+}
+
+function groupVehiclePhotos(photos: ProductPhoto[]): VehicleGroup[] {
+  const groups = new Map<string, ProductPhoto[]>();
+  for (const photo of photos) {
+    const rawLabel = photo.label || "Véhicule";
+    // Regroupe ex. "SUV Haval (gris)" / "SUV Haval (face)" -> "SUV Haval"
+    // et "Quad (rouge)" / "Quad (bleu)" -> "Quads"
+    let groupName = rawLabel.replace(/\s*\([^)]*\)\s*$/, "").trim();
+    if (groupName.toLowerCase() === "quad") {
+      groupName = "Quads";
+    }
+    const list = groups.get(groupName) || [];
+    list.push(photo);
+    groups.set(groupName, list);
+  }
+  return Array.from(groups.entries()).map(([name, groupPhotos]) => ({
+    name,
+    photos: groupPhotos,
+  }));
+}
+---
+
+<MainLayout
+  title={PAGES_META.produits.title}
+  customDescription={PAGES_META.produits.description}
+  customOgTitle={PAGES_META.produits.title}
+  originPage="Produits"
+  lang="fr"
+>
+  <section class="py-10 sm:py-14">
+    <div class="max-w-3xl">
+      <h1
+        class="text-balance font-heading text-3xl font-extrabold leading-tight tracking-tight text-gps-ink sm:text-4xl lg:text-5xl"
+      >
+        Exemples de produits que GPS peut sourcer
+      </h1>
+      <p
+        class="mt-4 max-w-[62ch] text-pretty text-base leading-relaxed text-neutral-700 sm:text-lg"
+      >
+        Ces visuels illustrent des familles de produits que nous sourçons sur
+        demande auprès de fournisseurs vérifiés en Chine. Chaque projet fait
+        l'objet d'une recherche et d'un devis personnalisé sur WhatsApp.
+      </p>
+    </div>
+
+    <nav
+      aria-label="Catégories de produits"
+      class="mt-8 flex gap-2 overflow-x-auto pb-2"
+    >
+      {
+        PRODUCT_CATEGORIES.map((category) => (
+          <a
+            href={`#${category.id}`}
+            class="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold text-gps-ink outline-hidden transition hover:border-gps-green hover:text-gps-green focus-visible:ring-3 focus-visible:ring-gps-green/40"
+          >
+            {category.title}
+          </a>
+        ))
+      }
+    </nav>
+  </section>
+
+  <div class="divide-y divide-neutral-300 border-t border-neutral-300">
+    {
+      PRODUCT_CATEGORIES.map((category) => {
+        const quoteUrl = buildWhatsAppUrl(
+          buildInquiryMessage(`${category.whatsappSubject} (page Produits)`),
+        );
+        const isVehicles = category.id === "vehicules";
+        const isPackaging = category.id === "emballage-personnalise";
+        const vehicleGroups = isVehicles
+          ? groupVehiclePhotos(category.photos)
+          : [];
+
+        return (
+          <section id={category.id} class="scroll-mt-24 py-12 lg:py-14">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div class="max-w-2xl">
+                <h2 class="font-heading text-2xl font-bold leading-tight text-gps-ink sm:text-3xl">
+                  {category.title}
+                </h2>
+                <p class="mt-2 text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+                  {category.description}
+                </p>
+              </div>
+              <a
+                href={quoteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center rounded-xl bg-gps-green px-5 py-3 text-sm font-semibold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold sm:w-auto"
+              >
+                Demander un devis
+              </a>
+            </div>
+
+            {isVehicles && (
+              <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {vehicleGroups.map((group) => (
+                  <article class="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+                    <div class="flex items-center justify-between border-b border-neutral-100 px-4 py-3">
+                      <h3 class="font-heading text-base font-bold text-gps-ink">
+                        {group.name}
+                      </h3>
+                      <span class="rounded-full bg-gps-green-soft px-2.5 py-0.5 text-xs font-semibold text-gps-green">
+                        {group.photos.length} vues
+                      </span>
+                    </div>
+                    <div class="flex snap-x snap-mandatory gap-2 overflow-x-auto p-3">
+                      {group.photos.map((photo) => (
+                        <figure class="w-[82%] shrink-0 snap-start overflow-hidden rounded-xl border border-neutral-200 bg-gps-bg">
+                          <Image
+                            src={photo.src}
+                            alt={photo.alt}
+                            class="aspect-[4/3] w-full object-cover"
+                            loading="lazy"
+                            format="webp"
+                            widths={[360, 640]}
+                            sizes="(max-width: 639px) 75vw, 320px"
+                          />
+                          {photo.label && (
+                            <figcaption class="px-3 py-2 text-xs font-medium text-neutral-700">
+                              {photo.label}
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {!isVehicles && category.photos.length > 0 && (
+              <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {category.photos.map((photo) => (
+                  <figure class="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+                    <div
+                      class={
+                        isPackaging
+                          ? "flex aspect-[16/10] items-center justify-center bg-white p-3"
+                          : "aspect-[4/3] w-full overflow-hidden bg-neutral-100"
+                      }
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        class={
+                          isPackaging
+                            ? "h-full w-full object-contain"
+                            : "h-full w-full object-cover"
+                        }
+                        loading="lazy"
+                        format="webp"
+                        widths={[400, 680]}
+                        sizes="(max-width: 639px) 92vw, (max-width: 1023px) 45vw, 32vw"
+                      />
+                    </div>
+                    {photo.label && (
+                      <figcaption class="border-t border-neutral-100 px-4 py-3 text-sm font-semibold text-gps-ink">
+                        {photo.label}
+                      </figcaption>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            )}
+
+            {category.photos.length === 0 && (
+              <div class="mt-6 flex flex-col gap-5 rounded-2xl border border-dashed border-neutral-300 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-start gap-4">
+                  <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gps-green-soft text-gps-green">
+                    {category.iconName === "building" ? (
+                      <svg
+                        class="h-6 w-6"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+                        <path d="M9 22v-4h6v4" />
+                        <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" />
+                      </svg>
+                    ) : (
+                      <svg
+                        class="h-6 w-6"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+                      </svg>
+                    )}
+                  </span>
+                  <div>
+                    <h3 class="font-heading text-base font-bold text-gps-ink">
+                      Sourcing sur cahier des charges
+                    </h3>
+                    <p class="mt-1 max-w-[52ch] text-sm text-neutral-700">
+                      Partagez vos modèles de référence, dimensions ou photos
+                      sur WhatsApp : nous recherchons des fournisseurs vérifiés
+                      et vous envoyons des propositions adaptées.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <!-- Encart autre produit -->
+  <section class="py-8">
+    <div
+      class="flex flex-col gap-4 rounded-3xl border border-neutral-200 bg-gps-green-soft p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+    >
+      <div class="max-w-xl">
+        <h2 class="font-heading text-xl font-bold text-gps-ink sm:text-2xl">
+          Vous cherchez un autre produit ?
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-neutral-700 sm:text-base">
+          Envoyez-nous la photo, la fiche technique ou simplement le nom de
+          l'article recherché. Nous vérifions la faisabilité auprès des
+          fournisseurs à Guangzhou.
+        </p>
+      </div>
+      <a
+        href={buildWhatsAppUrl(
+          buildInquiryMessage("Sourcing d'un produit spécifique (page Produits)"),
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-gps-green px-6 py-3 text-sm font-semibold text-white outline-hidden transition hover:bg-gps-green-dark focus-visible:ring-3 focus-visible:ring-gps-gold sm:text-base"
+      >
+        Demander un devis
+      </a>
+    </div>
+  </section>
+
+  <HeroSectionAlt
+    title={BRAND.finalTagline}
+    subTitle="Indiquez le produit recherché et votre pays de livraison pour recevoir un devis."
+    originPage="Produits"
+    secondaryLabel="Voir nos services"
+    secondaryUrl="/services"
+  />
+</MainLayout>

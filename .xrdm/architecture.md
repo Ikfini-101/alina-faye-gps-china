@@ -39,7 +39,7 @@ Version anglaise, blog/articles, paiement en ligne, compte client, panier, prix 
 | # | Piège | Statut | Action / Preuve |
 |---|---|---|---|
 | 1 | Formulaire & clés Web3Forms en dur | **PURGÉ (Phase 0 & Phase 1)** | `functions/api/contact.js`, `test_web3forms.js` et `src/components/sections/misc/ContactForm.astro` supprimés en Phase 0 ; dépendance `"resend"` retirée de `package.json` en Phase 1. Scan anti-secrets et grep négatif = `0` hit. |
-| 2 | CSP bloquant TikTok (`vercel.json`) | **CORRIGÉ EN PHASE 1** *(à revalider au test live Phase 4)* | `vercel.json` supprimé ; `public/_headers` créé pour Cloudflare Pages avec CSP autorisant `https://www.tiktok.com` et les CDN TikTok. |
+| 2 | CSP bloquant TikTok (`vercel.json`) | **CORRIGÉ & AJUSTÉ (Phase 1 & Phase 4)** *(revalidation navigateur hors Chine requise)* | `vercel.json` supprimé ; `public/_headers` ajusté après lecture réelle de `https://www.tiktok.com/embed.js` (`200 OK`, `42241 B`) : ajout de `*.tiktokcdn-us.com`, `*.tiktokcdn-eu.com`, `*.tiktokw.eu`, `*.tiktokw.us` et retrait de `fonts.googleapis.com`/`fonts.gstatic.com` (Montserrat auto-hébergée). |
 | 3 | Hébergeurs mélangés (CF + Vercel) | **CORRIGÉ EN PHASE 1** | `vercel.json` et `process-html.mjs` supprimés ; script `build` dans `package.json` réduit à `astro check && astro build`. |
 | 4 | Adresse du site `screwfast.uk` | **CORRIGÉ EN PHASE 1** | `astro.config.mjs` configuré avec `process.env.PUBLIC_SITE_URL || "https://alina-faye-gps-china.pages.dev"` ; `images.unsplash.com`, Starlight et MDX retirés. |
 
