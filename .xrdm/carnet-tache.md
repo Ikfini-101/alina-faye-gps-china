@@ -1,0 +1,41 @@
+# Carnet de tâche éphémère — GPS V1
+
+| Champ | Valeur |
+|---|---|
+| **Objectif** | Construire le site V1 Global Partner Services (6 pages FR + Mentions légales) sur socle Toolubaay nettoyé, prêt pour aperçu avant 23h00 (heure de Dakar) |
+| **Branche active** | `antigravity` (branche parallèle prête : `claude`, base commune : `main`) |
+| **Dernière mise à jour** | 2026-12-30 |
+| **Statut global** | `PHASE 0 TERMINÉE — En attente du GO pour push et/ou Phase 1` |
+
+## État des phases
+
+| Phase | Intitulé | Niveau | Statut |
+|---|---|---|---|
+| **Phase 0** | Bootstrap dépôt, purge préventive, PRD, Plan XRDM, `.xrdm/`, branches | `E2` | **Terminée** |
+| **Phase 1** | Nettoyage Toolubaay & 4 pièges PRD §7 | `E2` | En attente (`GO`) |
+| **Phase 2** | Config unique `src/config/gps.ts`, Design System & médias sécurisés | `E2` | En attente |
+| **Phase 3** | Lot 1 : Layout, Accueil, Services, Contact *(19h30 Dakar)* | `E2` | En attente |
+| **Phase 4** | Lot 2 : Produits, TikTok, À propos, Mentions légales *(21h00 Dakar)* | `E2` | En attente |
+| **Phase 5** | Recette complète PRD §8 & métriques XRDM §9 *(22h00 Dakar)* | `E1` | En attente |
+| **Phase 6** | Livraison & mise en ligne *(23h00 Dakar)* | `E3` | En attente (`GO` dédié) |
+
+## Blocages et confirmations attendues (Alina / Amadou)
+
+- [ ] **Validation humaine** : `GO` pour pousser `main`, `antigravity`, `claude` vers `origin` (effet `E3`).
+- [ ] **Validation humaine** : `GO` pour démarrer la **Phase 1** sur `antigravity`.
+- [ ] Adresse et horaires du local de Dakar *(fallback V1 : « Dakar, adresse communiquée sur WhatsApp »)*.
+- [ ] Email professionnel *(fallback V1 : masqué)*.
+- [ ] Logo d'origine PNG transparent ou SVG *(fallback V1 : détourage provisoire `02.32.02` + texte)*.
+- [ ] Nom de domaine définitif *(fallback V1 : URL Cloudflare Pages)*.
+- [ ] Confirmation des 3 catégories issues des notes vocales : agriculture, matériaux de construction, mode homme.
+- [ ] Confirmation graphie officielle : « Global Partner Services » vs « Global Partner Service ».
+- [ ] Accord d'Alina sur ses portraits et droits d'usage des visuels avec marques fournisseurs (« Oriental Shimao », « R&M », « Guanting »).
+- [ ] Confirmation du modèle du 4x4 bleu et du contexte de la photo conférence `02.31.53`.
+- [ ] Champs légaux complets pour la page Mentions légales & Confidentialité.
+- [ ] Vérification TikTok « Partager → Intégrer » sur `@globalpartnerservice.gps` et test depuis Dakar ou l'Europe.
+
+## Prochaine action
+
+Attendre l'arbitrage explicite d'Amadou :
+1. `GO` pour pousser les 3 branches (`main`, `antigravity`, `claude`) sur GitHub (`origin`).
+2. `GO` pour lancer la **Phase 1** sur la branche `antigravity`.
