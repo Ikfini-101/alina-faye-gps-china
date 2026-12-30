@@ -10,20 +10,26 @@ const { class: className } = Astro.props;
 ---
 
 <span class={`inline-flex items-center gap-2.5 ${className || ""}`}>
-  <Image
-    src={BRAND.logo}
-    alt={`${BRAND.name} — logo`}
-    width={140}
-    height={78}
-    loading="eager"
-    format="webp"
-    class="h-10 w-auto shrink-0 object-contain md:h-11"
-  />
+  <span
+    class="inline-flex shrink-0 items-center justify-center rounded-xl transition-colors dark:bg-white/95 dark:px-2 dark:py-0.5 dark:shadow-sm"
+  >
+    <Image
+      src={BRAND.logo}
+      alt={`${BRAND.name} — logo`}
+      width={140}
+      height={78}
+      loading="eager"
+      format="webp"
+      class="h-10 w-auto shrink-0 object-contain md:h-11"
+    />
+  </span>
   <span class="hidden flex-col leading-tight sm:flex">
-    <span class="font-heading text-xs font-extrabold tracking-wide text-gps-green">
+    <span
+      class="font-heading text-xs font-extrabold tracking-wide text-gps-green dark:text-gps-gold"
+    >
       {BRAND.shortName}
     </span>
-    <span class="text-[11px] font-medium text-neutral-700">
+    <span class="text-[11px] font-medium text-neutral-700 dark:text-neutral-200">
       {BRAND.name}
     </span>
   </span>

@@ -65,6 +65,18 @@ export const SITE_URL =
   import.meta.env.PUBLIC_SITE_URL || "https://alina-faye-gps-china.pages.dev";
 
 /**
+ * Médias vidéo d'arrière-plan (isolés ici pour remplacement facile avant mise en ligne).
+ * Note : la vidéo source fournie comporte un filigrane Getty Images.
+ * À remplacer par une vidéo libre de droits ou filmée sur place à Guangzhou avant la Phase 6.
+ */
+export const BACKGROUND_MEDIA = {
+  posterUrl: "/videos/guangzhou-poster.webp",
+  webmUrl: "/videos/guangzhou-bg.webm",
+  mp4Url: "/videos/guangzhou-bg.mp4",
+  hasWatermarkNotice: true,
+} as const;
+
+/**
  * Champs internes en attente de validation d'Alina.
  * NE JAMAIS afficher la chaîne "À COMPLÉTER" sur le site public :
  * utiliser uniquement les fallbacks de `BRAND` / `LOCATIONS` / `LEGAL_CONTENT`.

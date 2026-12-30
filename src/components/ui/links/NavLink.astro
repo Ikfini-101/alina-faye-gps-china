@@ -11,16 +11,18 @@ const targetPath = url.replace(/\/$/, "") || "/";
 
 const isActive =
   currentPath === targetPath ||
-  (targetPath !== "/" && currentPath.startsWith(targetPath + "/"));
+  (targetPath !== "/" &&
+    targetPath !== "/en" &&
+    currentPath.startsWith(targetPath + "/"));
 ---
 
 <a
   href={url}
   data-astro-prefetch
-  class={`inline-flex min-h-[44px] items-center rounded-lg text-base font-semibold outline-hidden ring-gps-green/40 transition-colors duration-200 focus-visible:ring-3 md:py-2 md:text-sm 2xl:text-base ${
+  class={`inline-flex min-h-[44px] items-center rounded-lg text-base font-semibold outline-hidden ring-gps-green/40 transition-colors duration-200 focus-visible:ring-3 dark:ring-gps-gold md:py-2 md:text-sm 2xl:text-base ${
     isActive
-      ? "text-gps-green md:rounded-none md:border-b-2 md:border-gps-green md:pb-1"
-      : "text-neutral-700 hover:text-gps-green"
+      ? "text-gps-green dark:text-gps-gold md:rounded-none md:border-b-2 md:border-gps-green md:pb-1 dark:md:border-gps-gold"
+      : "text-neutral-800 hover:text-gps-green dark:text-neutral-200 dark:hover:text-gps-gold"
   }`}
   aria-current={isActive ? "page" : undefined}
 >

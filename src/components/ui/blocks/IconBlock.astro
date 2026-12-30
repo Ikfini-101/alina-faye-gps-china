@@ -10,10 +10,10 @@ const { heading, content } = Astro.props;
 <div class="flex gap-x-4">
   <slot />
   <div class="grow">
-    <h3 class="text-balance font-heading text-lg font-bold text-gps-ink">
+    <h3 class="text-balance font-heading text-lg font-bold text-gps-ink dark:text-white">
       {heading}
     </h3>
-    <p class="mt-1.5 text-pretty text-sm leading-relaxed text-neutral-700 md:text-base">
+    <p class="mt-1.5 text-pretty text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 md:text-base">
       {content}
     </p>
   </div>

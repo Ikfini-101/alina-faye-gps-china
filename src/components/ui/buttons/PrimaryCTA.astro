@@ -13,7 +13,7 @@ const isExternal = url.startsWith("http");
   href={url}
   target={isExternal ? "_blank" : undefined}
   rel={isExternal ? "noopener noreferrer" : undefined}
-  class={`inline-flex min-h-[48px] items-center justify-center gap-x-2 rounded-xl bg-gps-green px-6 py-3 text-center text-sm font-semibold text-white outline-hidden ring-gps-gold transition hover:bg-gps-green-dark focus-visible:ring-3 sm:text-base ${extraClass}`}
+  class={`inline-flex min-h-[48px] items-center justify-center gap-x-2 rounded-xl bg-gps-green px-6 py-3 text-center text-sm font-semibold text-white outline-hidden ring-gps-gold transition hover:bg-gps-green-dark focus-visible:ring-3 dark:bg-gps-gold dark:text-gps-ink dark:hover:brightness-95 sm:text-base ${extraClass}`}
 >
   {title}
 </a>

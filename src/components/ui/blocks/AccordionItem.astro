@@ -10,11 +10,11 @@ const { question, answer, first = false } = Astro.props;
 
 <details class="group py-2" open={first}>
   <summary
-    class="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-2 text-start font-heading text-base font-bold text-gps-ink outline-hidden ring-gps-green/40 transition hover:text-gps-green focus-visible:ring-3 md:text-lg [&::-webkit-details-marker]:hidden"
+    class="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-2 text-start font-heading text-base font-bold text-gps-ink outline-hidden ring-gps-green/40 transition hover:text-gps-green focus-visible:ring-3 dark:text-white dark:ring-gps-gold dark:hover:text-gps-gold md:text-lg [&::-webkit-details-marker]:hidden"
   >
     <span>{question}</span>
     <span
-      class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-gps-green transition group-open:rotate-45 group-open:border-gps-green"
+      class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gps-green/30 text-gps-green transition group-open:rotate-45 group-open:border-gps-green dark:border-gps-gold/50 dark:text-gps-gold dark:group-open:border-gps-gold"
       aria-hidden="true"
     >
       <svg
@@ -31,7 +31,9 @@ const { question, answer, first = false } = Astro.props;
       </svg>
     </span>
   </summary>
-  <p class="pt-1 pb-4 pr-10 text-pretty text-sm leading-relaxed text-neutral-700 md:text-base">
+  <p
+    class="pt-1 pb-4 pr-10 text-pretty text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 md:text-base"
+  >
     {answer}
   </p>
 </details>

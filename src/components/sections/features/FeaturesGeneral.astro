@@ -17,17 +17,17 @@ interface Props {
 const { title, subTitle, features = [] } = Astro.props;
 ---
 
-<section class="py-12 lg:py-16">
-  <div class="grid gap-8 border-t border-neutral-300 pt-12 lg:grid-cols-3 lg:gap-12">
+<section class="glass-panel px-6 py-8 sm:px-10 sm:py-12">
+  <div class="grid gap-8 lg:grid-cols-3 lg:gap-12">
     <div class="lg:col-span-1">
       <h2
-        class="text-balance font-heading text-2xl font-bold leading-tight text-gps-ink md:text-3xl"
+        class="text-balance font-heading text-2xl font-bold leading-tight text-gps-ink dark:text-white md:text-3xl"
       >
         {title}
       </h2>
       {
         subTitle && (
-          <p class="mt-3 max-w-[42ch] text-pretty text-sm leading-relaxed text-neutral-600 md:text-base">
+          <p class="mt-3 max-w-[42ch] text-pretty text-sm leading-relaxed text-neutral-700 dark:text-neutral-200 md:text-base">
             {subTitle}
           </p>
         )
@@ -39,7 +39,7 @@ const { title, subTitle, features = [] } = Astro.props;
         {
           features.map((feature) => (
             <IconBlock heading={feature.heading} content={feature.content}>
-              <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gps-green-soft text-gps-green">
+              <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gps-green-soft text-gps-green dark:bg-gps-gold/20 dark:text-gps-gold">
                 <Icon name={feature.svg} />
               </span>
             </IconBlock>

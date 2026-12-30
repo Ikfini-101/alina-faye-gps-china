@@ -3,6 +3,7 @@ import Meta from "@components/Meta.astro";
 import Navbar from "@components/sections/navbar&footer/Navbar.astro";
 import FooterSection from "@components/sections/navbar&footer/FooterSection.astro";
 import FloatingWhatsApp from "@components/ui/buttons/FloatingWhatsApp.astro";
+import BackgroundVideo from "@components/ui/BackgroundVideo.astro";
 import { BRAND } from "@/config/gps";
 import "@styles/global.css";
 
@@ -10,7 +11,7 @@ interface Props {
   title?: string;
   meta?: string;
   structuredData?: object;
-  lang?: string;
+  lang?: "fr" | "en";
   customDescription?: string | null;
   customOgTitle?: string | null;
   originPage?: string;
@@ -23,12 +24,26 @@ const {
   lang = "fr",
   customDescription = null,
   customOgTitle = null,
-  originPage = "Accueil",
+  originPage = lang === "en" ? "Home" : "Accueil",
 } = Astro.props;
 ---
 
 <html lang={lang} class="scrollbar-hide scroll-pt-24">
   <head>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("gps_theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = saved === "dark" || (!saved && prefersDark);
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch {
+          // Ignore storage errors
+        }
+      })();
+    </script>
     <Meta
       meta={meta}
       structuredData={structuredData}
@@ -41,11 +56,12 @@ const {
     </script>
   </head>
   <body
-    class="flex min-h-screen flex-col bg-gps-bg text-neutral-800 selection:bg-gps-gold/30 selection:text-gps-green"
+    class="relative flex min-h-screen flex-col bg-transparent text-gps-ink selection:bg-gps-gold/35 selection:text-gps-green dark:text-neutral-100 dark:selection:text-white"
   >
+    <BackgroundVideo />
     <div class="mx-auto w-full max-w-[85rem] flex-grow px-4 sm:px-6 lg:px-8">
       <Navbar />
-      <main>
+      <main class="space-y-6 py-4 sm:space-y-8 sm:py-6">
         <slot />
       </main>
     </div>

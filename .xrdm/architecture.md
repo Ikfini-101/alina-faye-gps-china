@@ -3,10 +3,10 @@
 | Champ | Valeur |
 |---|---|
 | **Source** | `docs/PRD.md` (30 déc. 2026) + `docs/PLAN_IMPLEMENTATION_XRDM.md` |
-| **Portée** | Dépôt `alina-faye-gps-china` (V1, 6 pages FR + Mentions légales & Confidentialité) |
+| **Portée** | Dépôt `alina-faye-gps-china` (V1.1 : 7 pages FR + 7 pages EN + Mentions légales & Confidentialité, Liquid Glass, Dark/Light, vidéo différée) |
 | **Auteur** | Antigravity |
 | **Date** | 2026-12-30 |
-| **Révision** | `v1.0` |
+| **Révision** | `v1.1` |
 | **Statut** | `CANDIDAT` — Validation humaine requise pour toute modification d'invariant |
 | **Date de revue** | 2026-12-30 |
 
@@ -30,9 +30,16 @@
 - **Galerie TikTok V1** : lecteur officiel de profil (`@globalpartnerservice.gps`), lazy-load, placeholder gris, encart de secours après 8 secondes. Aucun scraping non officiel.
 - **Identité visuelle** : vert profond `#1D3D25`, or `#C9A44C` (accents uniquement), fond `#F7F6F2` et blanc, titres `Montserrat`, texte police système.
 
-## 3. Hors périmètre V1
+## 3. Hors périmètre V1.1
 
-Version anglaise, blog/articles, paiement en ligne, compte client, panier, prix publics, back-office, suivi de colis en temps réel, installation PWA, API Display TikTok, envoi d'emails serveur.
+Blog/articles, paiement en ligne, compte client, panier, prix publics, back-office, suivi de colis en temps réel, installation PWA, API Display TikTok, envoi d'emails serveur.
+
+## 3 bis. Évolutions V1.1 (validées par Amadou)
+
+- **Liquid Glass calibré WCAG AA** (inspiré de Toolubaay) : `backdrop-filter: blur(20px) saturate(180%)` sur `.glass-nav`, `.glass-panel`, `.glass-cta-dark`, `.glass-footer` uniquement (pas de `backdrop-filter` imbriqué sur `.glass-card` pour préserver 60 fps mobile).
+- **Mode clair / sombre** : `ThemeToggle.astro` (`localStorage.gps_theme` + `prefers-color-scheme`) avec script anti-flash synchrone dans `<head>`.
+- **Vidéo d'arrière-plan différée** : `public/videos/guangzhou-{poster.webp,bg.webm,bg.mp4}` générés depuis `guangzhou-source-preview.mp4` (source conservée hors Git). Chargement différé `1800 ms` après `window.load`, désactivée si `prefers-reduced-motion`, `saveData` ou `2g`/`slow-2g`. **Note de conformité** : la vidéo d'aperçu fournie comporte un filigrane **Getty Images** ; les chemins sont isolés dans `BACKGROUND_MEDIA` (`src/config/gps.ts`) pour remplacement rapide avant mise en ligne publique (Phase 6).
+- **Bilingue FR / EN statique** : français par défaut à la racine (`/`) et anglais sous `/en/...`, sélecteur statique `FR | EN` + balises `hreflang`, vues partagées `src/components/views/*View.astro` (zéro duplication de logique).
 
 ## 4. Registre des 4 pièges Toolubaay (PRD §7)
 

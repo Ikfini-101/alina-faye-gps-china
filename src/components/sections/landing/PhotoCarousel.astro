@@ -17,24 +17,28 @@ interface Props {
 const { title, subTitle, items = [] } = Astro.props;
 ---
 
-<section
-  class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
->
+<section class="glass-panel px-6 py-8 sm:px-10 sm:py-12">
   <div class="mx-auto mb-8 max-w-2xl space-y-2 text-center">
     <h2
-      class="text-balance text-2xl font-bold leading-tight text-neutral-900 sm:text-3xl"
+      class="text-balance font-heading text-2xl font-bold leading-tight text-gps-ink dark:text-white sm:text-3xl"
     >
       {title}
     </h2>
-    {subTitle && <p class="text-pretty text-neutral-600">{subTitle}</p>}
+    {
+      subTitle && (
+        <p class="text-pretty text-neutral-700 dark:text-neutral-200">
+          {subTitle}
+        </p>
+      )
+    }
   </div>
 
   {
     items.length > 0 && (
-      <div class="relative w-full overflow-hidden rounded-3xl border border-neutral-200 bg-white py-6 shadow-xs">
-        <div class="flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory">
+      <div class="relative w-full overflow-hidden rounded-3xl py-2">
+        <div class="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory">
           {items.map((item) => (
-            <figure class="w-72 shrink-0 snap-start overflow-hidden rounded-2xl border border-neutral-200 bg-gps-bg">
+            <figure class="glass-card w-72 shrink-0 snap-start overflow-hidden rounded-2xl">
               <Image
                 src={item.src}
                 alt={item.alt}
@@ -43,7 +47,7 @@ const { title, subTitle, items = [] } = Astro.props;
                 format="webp"
               />
               {item.label && (
-                <figcaption class="px-4 py-3 text-sm font-semibold text-neutral-800">
+                <figcaption class="px-4 py-3 text-sm font-semibold text-gps-ink dark:text-white">
                   {item.label}
                 </figcaption>
               )}

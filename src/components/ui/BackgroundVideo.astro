@@ -1,0 +1,127 @@
+---
+import { BACKGROUND_MEDIA } from "@/config/gps";
+
+const { posterUrl, webmUrl, mp4Url } = BACKGROUND_MEDIA;
+---
+
+<div
+  class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gps-bg dark:bg-[#0c1610]"
+  aria-hidden="true"
+>
+  <div
+    class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+    style={`background-image: url('${posterUrl}');`}
+  >
+  </div>
+  <video
+    id="gps-bg-video"
+    muted
+    loop
+    playsinline
+    preload="none"
+    tabindex="-1"
+    data-video-webm={webmUrl}
+    data-video-mp4={mp4Url}
+    class="h-full w-full object-cover object-center opacity-0 transition-opacity duration-1000 ease-out"
+  ></video>
+  <div class="gps-bg-veil absolute inset-0"></div>
+</div>
+
+<script>
+  interface NetworkInfo {
+    saveData?: boolean;
+    effectiveType?: string;
+  }
+
+  function shouldSkipVideo(): boolean {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return true;
+    }
+    const nav = navigator as Navigator & { connection?: NetworkInfo };
+    const conn = nav.connection;
+    if (conn?.saveData) {
+      return true;
+    }
+    const eff = conn?.effectiveType;
+    if (eff === "slow-2g" || eff === "2g") {
+      return true;
+    }
+    return false;
+  }
+
+  function initBackgroundVideo() {
+    const video = document.getElementById(
+      "gps-bg-video",
+    ) as HTMLVideoElement | null;
+    if (!video || video.dataset.initialized === "true") return;
+    if (shouldSkipVideo()) return;
+
+    const webmSrc = video.dataset.videoWebm;
+    const mp4Src = video.dataset.videoMp4;
+    if (!webmSrc && !mp4Src) return;
+
+    const loadAndPlay = () => {
+      if (video.dataset.initialized === "true") return;
+      if (document.hidden) return;
+      video.dataset.initialized = "true";
+
+      if (mp4Src) {
+        const sMp4 = document.createElement("source");
+        sMp4.src = mp4Src;
+        sMp4.type = "video/mp4";
+        video.appendChild(sMp4);
+      }
+      if (webmSrc) {
+        const sWebm = document.createElement("source");
+        sWebm.src = webmSrc;
+        sWebm.type = "video/webm";
+        video.appendChild(sWebm);
+      }
+
+      const reveal = () => {
+        video.classList.remove("opacity-0");
+        video.classList.add("opacity-100");
+      };
+
+      video.addEventListener("playing", reveal, { once: true });
+      video.addEventListener("canplay", reveal, { once: true });
+      video.load();
+      video.play().catch(() => {
+        // Autoplay blocked by browser policy — keep poster visible silently.
+      });
+    };
+
+    const scheduleLoad = () => {
+      window.setTimeout(() => {
+        if (document.hidden) {
+          const onVis = () => {
+            if (!document.hidden) {
+              document.removeEventListener("visibilitychange", onVis);
+              loadAndPlay();
+            }
+          };
+          document.addEventListener("visibilitychange", onVis);
+        } else {
+          loadAndPlay();
+        }
+      }, 1800);
+    };
+
+    if (document.readyState === "complete") {
+      scheduleLoad();
+    } else {
+      window.addEventListener("load", scheduleLoad, { once: true });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (video.dataset.initialized !== "true") return;
+      if (document.hidden) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    });
+  }
+
+  initBackgroundVideo();
+</script>

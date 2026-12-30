@@ -13,28 +13,30 @@ import { ABOUT_CONTENT, BRAND, PAGES_META } from "@/config/gps";
   originPage="À propos"
   lang="fr"
 >
-  <section class="grid gap-8 py-10 sm:py-14 lg:grid-cols-12 lg:items-center lg:gap-12">
+  <section
+    class="glass-panel grid gap-8 px-6 py-8 sm:px-10 sm:py-12 lg:grid-cols-12 lg:items-center lg:gap-12"
+  >
     <div class="lg:col-span-6">
       <h1
-        class="text-balance font-heading text-3xl font-extrabold leading-tight tracking-tight text-gps-ink sm:text-4xl lg:text-5xl"
+        class="text-balance font-heading text-3xl font-extrabold leading-tight tracking-tight text-gps-ink dark:text-white sm:text-4xl lg:text-5xl"
       >
         À propos de Global Partner Services
       </h1>
-      <p class="mt-2 text-base font-semibold text-gps-green">
+      <p class="mt-2 text-base font-semibold text-gps-green dark:text-gps-gold">
         {ABOUT_CONTENT.role}
       </p>
       <p
-        class="mt-5 max-w-[60ch] text-pretty text-base leading-relaxed text-neutral-700 sm:text-lg"
+        class="mt-5 max-w-[60ch] text-pretty text-base leading-relaxed text-neutral-800 dark:text-neutral-200 sm:text-lg"
       >
         {ABOUT_CONTENT.missionText}
       </p>
-      <div class="mt-4 space-y-3 text-pretty text-sm leading-relaxed text-neutral-700 sm:text-base">
+      <div class="mt-4 space-y-3 text-pretty text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 sm:text-base">
         {ABOUT_CONTENT.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
     </div>
 
     <div class="lg:col-span-6">
-      <div class="overflow-hidden rounded-3xl border border-neutral-200 bg-white p-2 shadow-sm">
+      <div class="glass-card overflow-hidden rounded-3xl p-2 shadow-sm">
         <div class="overflow-hidden rounded-[20px]">
           <Image
             src={ABOUT_CONTENT.portraitMain}
@@ -52,30 +54,30 @@ import { ABOUT_CONTENT, BRAND, PAGES_META } from "@/config/gps";
   </section>
 
   <!-- Présence Guangzhou & Dakar + photo conférence -->
-  <section class="py-10 lg:py-14">
-    <div class="grid gap-8 rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+  <section class="glass-panel px-6 py-8 sm:px-10 sm:py-12">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
       <div class="space-y-6 lg:col-span-6">
-        <h2 class="font-heading text-2xl font-bold leading-tight text-gps-ink sm:text-3xl">
+        <h2 class="font-heading text-2xl font-bold leading-tight text-gps-ink dark:text-white sm:text-3xl">
           Une présence entre Guangzhou et Dakar
         </h2>
 
         <div class="grid gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-neutral-200 bg-gps-bg p-5">
-            <h3 class="font-heading text-base font-bold text-gps-green">
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="font-heading text-base font-bold text-gps-green dark:text-gps-gold">
               {BRAND.locations.china}
             </h3>
-            <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+            <p class="mt-2 text-sm leading-relaxed text-neutral-800 dark:text-neutral-200">
               Vérification des fournisseurs sur place, accompagnement sur les
               marchés, contrôle qualité avant expédition et préparation des
               chargements.
             </p>
           </div>
 
-          <div class="rounded-2xl border border-neutral-200 bg-gps-bg p-5">
-            <h3 class="font-heading text-base font-bold text-gps-green">
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="font-heading text-base font-bold text-gps-green dark:text-gps-gold">
               Dakar, Sénégal
             </h3>
-            <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+            <p class="mt-2 text-sm leading-relaxed text-neutral-800 dark:text-neutral-200">
               {BRAND.locations.senegal}. Réception et organisation du retrait de
               vos marchandises à l'arrivée.
             </p>
@@ -84,7 +86,7 @@ import { ABOUT_CONTENT, BRAND, PAGES_META } from "@/config/gps";
       </div>
 
       <figure class="lg:col-span-6">
-        <div class="overflow-hidden rounded-2xl border border-neutral-200">
+        <div class="overflow-hidden rounded-2xl border border-gps-green/15 dark:border-white/15">
           <Image
             src={ABOUT_CONTENT.portraitEvent}
             alt={ABOUT_CONTENT.portraitEventAlt}
@@ -95,7 +97,7 @@ import { ABOUT_CONTENT, BRAND, PAGES_META } from "@/config/gps";
             sizes="(max-width: 1023px) 100vw, 45vw"
           />
         </div>
-        <figcaption class="mt-2 text-xs text-neutral-600">
+        <figcaption class="mt-2 text-xs text-neutral-700 dark:text-neutral-300">
           Alina Faye, directrice de Global Partner Services.
         </figcaption>
       </figure>
