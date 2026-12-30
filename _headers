@@ -1,0 +1,6 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self' https://www.tiktok.com https://*.tiktok.com; script-src 'self' 'unsafe-inline' https://www.tiktok.com https://*.tiktok.com https://*.ttwstatic.com https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; style-src 'self' 'unsafe-inline' https://*.tiktok.com https://*.ttwstatic.com https://*.tiktokcdn-us.com; font-src 'self' data: https://*.ttwstatic.com https://*.tiktokcdn-us.com; img-src 'self' data: blob: https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com https://*.tiktok.com https://*.ttwstatic.com; media-src 'self' blob: https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com https://*.tiktok.com; connect-src 'self' https://www.tiktok.com https://*.tiktok.com https://*.tiktokv.com https://*.tiktokw.eu https://*.tiktokw.us https://*.tiktokcdn.com https://*.tiktokcdn-us.com; object-src 'none'

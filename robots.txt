@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ikfini-101.github.io/alina-faye-gps-china/sitemap-index.xml
